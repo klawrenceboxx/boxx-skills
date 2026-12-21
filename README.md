@@ -32,7 +32,7 @@ Or copy a skill's folder into `~/.claude/skills/` (Claude Code) or `~/.agents/sk
 
 | Skill | What it does |
 |---|---|
-| [boxx-poster-glow-up](skills/design/boxx-poster-glow-up/) | Any product image into a bold editorial poster in 5 steps: subject bigger, title huge, colours from the subject, subject in front, halftone. Includes the scripts, the ChatGPT prompts and a 7-poster example set |
+| [boxx-poster-glow-up](skills/design/boxx-poster-glow-up/) | Any product or character image into a bold editorial poster in 5 steps: subject bigger, title huge, colours from the subject, subject meets the title, then a finish (halftone or neon glow). Includes the scripts, the ChatGPT prompts and two 7-poster example sets |
 
 ## About
 

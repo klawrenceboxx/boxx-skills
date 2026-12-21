@@ -30,3 +30,24 @@ Use the attached image as the style reference: the same claymation look, texture
 - One colour dominates the hero. The background will come from a different colour, so make sure the
   sidekick or label has one.
 - Nothing touches the edges of the image.
+
+## Neon set: creatures (what worked)
+
+Long prompts with a product in each hand came back messy. What worked: attach a bare version of the first subject
+(no props, `../examples/neon/style-reference.jpg`) and keep the prompt short. Products aren't needed for the
+smaller posters in a grid.
+
+```
+Use the attached image as the style reference: same hand-inked screenprint style, thick black lines, flat colour, grainy texture, same pose (chest up, roaring, paws up, body running off the bottom). Make a new creature: a [ANIMAL]. Main colour [COLOUR], with [NEON COLOUR] eyes as the only accent. Plain white background, nothing touching the top or sides, no text. Landscape 4:3.
+```
+
+| Word | Creature | Main colour | Eyes (the neon) |
+|---|---|---|---|
+| HOWL | Wolf | Steel blue | Neon yellow |
+| BUZZ | Bee | Honey yellow | Electric blue |
+| CROAK | Toad | Swamp green | Hot orange |
+| BITE | Shark | Teal | Hot pink |
+| HISS | Cobra | Purple | Acid yellow |
+| SNAP | Crocodile | Chili red | Lime green |
+
+In the poster the eye colour becomes the glowing title and the main colour becomes the glow behind the creature.
