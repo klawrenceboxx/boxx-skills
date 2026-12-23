@@ -10,7 +10,9 @@ Any product or character image becomes a bold editorial poster in 5 steps:
 2. Make the title huge, in a tall heavy font
 3. Take your colours from the subject
 4. Make the subject interact with the title, and add small text on top
-5. Add a finishing effect: halftone, grain or neon glow
+5. Add a finishing effect: halftone, grain, neon glow or a 3D box
+
+Three looks, all from the same 5 steps: [halftone](#run-it-yourself), [neon](#neon-version) and [3D box](#3d-box-version).
 
 ```bash
 npx skills add klawrenceboxx/boxx-skills --skill boxx-poster-glow-up
@@ -51,6 +53,34 @@ python3 scripts/poster.py roar_cut.png --word ROAR --bg 0B0809 --title 02FB8C --
 
 In Figma: take the fill off the text and give it a stroke, then stack two or three 0-offset drop shadows in the same
 colour (blur about 10, 25, 50), plus one big drop shadow in another colour on the subject image.
+
+## 3D box version
+
+<p align="center">
+<img src="examples/box/steps.jpg" width="80%" alt="Six frames of the ONI poster: white start, red demon mask bigger, title stacked down the side, dark red background with a red title, mask in front of the letters with a thin box behind it, and the finish with a white outline, a deep box and halftone letters">
+</p>
+
+1. Make the subject way bigger
+2. Stack the title down the side in a thick, heavy font
+3. Take your colours from the subject: background from its shadows, title from its main colour
+4. Put the subject in front of the title, with a thin box in the back and small text on top
+5. Add a white outline, depth to the box, and a halftone on the letters
+
+Try it now, the cut-out is included:
+
+```bash
+python3 scripts/box_poster.py examples/box/tora-cut.png --word TORA --title FF5A00 --bg 1E0A02 --edge 35E6EC \
+  --number "NO. 04" --series "OBJECT SERIES" --out out/tora
+```
+
+`out/tora/poster.png` is the poster. Move the subject with `--dx`, size it with `--height`, and turn the box with
+`--lean`. The rest is in [SKILL.md](SKILL.md#the-box-look).
+
+<p align="center">
+<img src="examples/box/tora.jpg" width="13%"> <img src="examples/box/ryu.jpg" width="13%"> <img src="examples/box/tako.jpg" width="13%"> <img src="examples/box/oni.jpg" width="13%"> <img src="examples/box/saru.jpg" width="13%"> <img src="examples/box/kuma.jpg" width="13%"> <img src="examples/box/neko.jpg" width="13%">
+</p>
+
+The names are Japanese: oni (demon), tora (tiger), ryu (dragon), tako (octopus), saru (monkey), kuma (bear), neko (cat).
 
 ## Repeat the steps
 

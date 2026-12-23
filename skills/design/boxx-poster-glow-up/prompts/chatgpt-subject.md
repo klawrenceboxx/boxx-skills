@@ -51,3 +51,31 @@ Use the attached image as the style reference: same hand-inked screenprint style
 | SNAP | Crocodile | Chili red | Lime green |
 
 In the poster the eye colour becomes the glowing title and the main colour becomes the glow behind the creature.
+
+## Box set: masks (what worked)
+
+Asking for "a tiger mask" gave ordinary animal heads. What worked: give the set names, say they belong to one collection,
+and let ChatGPT choose the colours. Attach `../examples/box/style-reference.jpg` (or your own first mask), then type
+"next" for each one.
+
+```
+The attached mask is called ONI. Make 6 more masks from the same collection, as 6 separate images, one mask per image. Don't combine them.
+
+Their names are TORA, RYU, TAKO, SARU, KUMA and NEKO.
+
+Each one is a Japanese demon mask inspired by its name, not a realistic animal head. Same artist, same glossy cracked-glaze porcelain, same carved swirls, same fierce expression, same angle facing left. You choose the colours, but every mask must be a different colour and none of them red.
+
+Whole mask visible with empty space on all sides, nothing cropped. Plain white background, no text, no shadow, no outline.
+
+Make TORA now. When I say "next", make the next one.
+```
+
+| Word | Title | Background | Edge |
+|---|---|---|---|
+| ONI | `FF1503` | `230204` | `35E6EC` |
+| TORA | `FF5A00` | `1E0A02` | `35E6EC` |
+| RYU | `12C96F` | `02150C` | `F2B632` |
+| TAKO | `2437FF` | `03052A` | `FF7A6B` |
+| SARU | `D3189B` | `1D0218` | `F3BE6A` |
+| KUMA | `FFB400` | `1D1002` | `35E6EC` |
+| NEKO | `FF1C66` | `25030F` | `35E6EC` |
