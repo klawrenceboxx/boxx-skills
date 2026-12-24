@@ -1,6 +1,6 @@
 ---
 name: boxx-poster-glow-up
-description: Turn any product or character image into a bold editorial poster in 5 repeatable steps (subject bigger, title huge, colours from the subject, subject meets the title, a finishing effect such as halftone, neon glow or a 3D box), plus a set of variations and a grid. Use for a product poster, a "glow-up" reel's step frames, or a matching poster series.
+description: Turn any product or character image into a bold editorial poster in 5 repeatable steps (subject bigger, title huge, colours from the subject, subject meets the title, a finishing effect such as halftone, neon glow, a 3D box or the subject showing through the letters), plus a set of variations and a grid. Use for a product poster, a "glow-up" reel's step frames, or a matching poster series.
 ---
 
 # Poster glow-up in 5 steps
@@ -9,8 +9,8 @@ One subject, one word, five moves. Every step is one visible change, and the las
 frames work as a step-by-step reel as well as a finished poster.
 
 Scripts are in `scripts/` (Python 3 with Pillow, NumPy and OpenCV; `cutout.py` also needs `rembg onnxruntime`).
-Fonts are in `fonts/`: Anton for the halftone and neon looks, Alfa Slab One and JetBrains Mono for the box look (all SIL
-Open Font License).
+Fonts are in `fonts/`: Anton for the halftone and neon looks, Alfa Slab One for the box look, Unbounded
+Black for the window look, JetBrains Mono for small text (all SIL Open Font License).
 
 ## The 5 steps
 
@@ -23,9 +23,10 @@ Open Font License).
 | 04 | Make the subject interact with the title | `--interact front` (subject in front, hard offset shadows), `through` or `behind`; or `--stroke` (letters in front, outline only). Small header text on top |
 | 05 | Add a finishing effect | `--finish halftone` (dots grow down the page, off-register edge, grain), `grain` (film grain, vignette) or `neon` (glowing outline, glow behind the subject) |
 
-Three looks are shown in `examples/`: **halftone** (the candy set, `examples/*.jpg`), **neon** (the ROAR set,
-`examples/neon/`) and **box** (the ONI set, `examples/box/`). The table above is the halftone and neon version; the box
-look changes steps 2, 4 and 5 and has its own script, see "The box look" below.
+Four looks are shown in `examples/`: **halftone** (the candy set, `examples/*.jpg`), **neon** (the ROAR set,
+`examples/neon/`), **box** (the ONI set, `examples/box/`) and **window** (the GLOW set, `examples/window/`). The table above
+is the halftone and neon version. The box and window looks change steps 2, 4 and 5 and have their own scripts, see "The box
+look" and "The window look" below.
 
 ## Workflow
 
@@ -123,6 +124,49 @@ everything left of the right-hand line. Step 5 = a 4-6 px white outside stroke o
 drawn from the box corners to a smaller rectangle inside it for the walls; Photoshop's Color Halftone on a soft shadow for
 the dots; and a copy of the title behind itself, moved 4 px left, in the edge colour.
 
+## The window look
+
+<img src="examples/window/steps.jpg" width="70%">
+
+The letters are windows: the subject shows inside them, then again underneath, all printed in halftone dots.
+
+| Frame | Step | What changes |
+|---|---|---|
+| 01 | Make the subject way bigger | It fills the width of the page, seen from above |
+| 02 | Make the title huge, in a fat, rounded font | Unbounded Black, fattened and rounded, two letters per row, filling the width |
+| 03 | Take your colours from the subject | Background = its darkest shade, almost black. Title = a bright shade of the same colour |
+| 04 | Put the subject inside the letters, and add it again underneath | The letters become a clipping mask; a small whole copy goes below, with small text on top |
+| 05 | Halftone that fades away from the subject, shadow behind the letters | Four flat colours only: background, dots, title, near-white |
+
+```bash
+python3 scripts/window_poster.py examples/window/scarab-cut.png --word GLOW --title 7BF5AE --bg 00140A --dots 0E8A50 \
+  --width 1066 --top 92 --dx 5 --number "NO. 10" --series "OBJECT SERIES  /  STAINED GLASS" --out out/glow
+```
+
+That command runs as it is: `scarab-cut.png` is included. It writes `frame_00.png` to `frame_05.png`, `steps.png` and
+`poster.png` (2160x2880).
+
+- **The dot rule:** biggest right next to the subject, shrinking as they move away. Inside the letters the dots are darker
+  than the title, so they read as a soft shadow. Behind the small subject they are brighter than the background, so they
+  read as a glow. The far ends of the letters stay plain, which keeps the word readable.
+- **Word:** four letters, two per row. Wide, solid letters show the most (O, S, B, U, Z). Avoid a gap in the middle of the
+  top row (F, L, T) if the subject's face sits there.
+- **Subject:** seen from above, symmetrical, thick shapes. Thin legs get lost inside the letters.
+- **One colour per poster.** The subject, the title and the background are all shades of it.
+- **Move the subject** with `--top` and `--dx`, size it with `--width`. A negative `--top` pushes it off the page: that is
+  how SOAR has one butterfly eye in the S and one in the O.
+- **Dark subject:** `--brighten 1.45` stops it from eating the edges of the letters. `--eye X,Y,R` (pixels in your image)
+  lifts one eye out of the dark; repeat it for each eye.
+- `--dots` and `--light` are worked out from `--title` if you leave them out.
+
+SOAR used: `--word SOAR --title 6FB4FF --bg 000B24 --dots 1450C8 --width 1330 --top -354 --dx -32 --brighten 1.45
+--eye 512,561,16 --eye 574,561,16`.
+
+**Same look in Figma or Photoshop:** step 4 = put the subject above the title and make a clipping mask (Figma: Use as
+mask), then a small copy underneath. Step 5 = turn the subject to one colour, then Photoshop's Color Halftone; for the fade,
+blur a dark copy of the subject behind it and halftone that too; for the shadow, copy the title behind itself, 16 px right
+and 20 px down, in the dot colour.
+
 ## Rules
 
 - Every colour comes from the subject. No outside palette.
@@ -153,3 +197,9 @@ Box version:
 > How to make this. Make the subject way bigger. Stack the title down the side in a thick, heavy font. Take your
 > colours from the photo. Put the subject in front of the title with a thin box in the back and small text on top. Add
 > a white outline, depth to the box, and a halftone on the letters. Repeat the steps and you get posters like these.
+
+Window version:
+
+> How to make this. Make the subject way bigger. Make the title huge, in a fat, rounded font. Take your colours from
+> the photo. Put the subject inside the letters, and add it again underneath. Then add a halftone effect that fades away
+> from the subject, with shadows behind the letters. Repeat the steps and you get posters like these.

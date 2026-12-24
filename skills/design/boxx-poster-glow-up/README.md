@@ -12,7 +12,8 @@ Any product or character image becomes a bold editorial poster in 5 steps:
 4. Make the subject interact with the title, and add small text on top
 5. Add a finishing effect: halftone, grain, neon glow or a 3D box
 
-Three looks, all from the same 5 steps: [halftone](#run-it-yourself), [neon](#neon-version) and [3D box](#3d-box-version).
+Four looks, all from the same 5 steps: [halftone](#run-it-yourself), [neon](#neon-version), [3D box](#3d-box-version) and
+[window](#window-version) (the subject inside the letters).
 
 ```bash
 npx skills add klawrenceboxx/boxx-skills --skill boxx-poster-glow-up
@@ -81,6 +82,33 @@ python3 scripts/box_poster.py examples/box/tora-cut.png --word TORA --title FF5A
 </p>
 
 The names are Japanese: oni (demon), tora (tiger), ryu (dragon), tako (octopus), saru (monkey), kuma (bear), neko (cat).
+
+## Window version
+
+<p align="center">
+<img src="examples/window/steps.jpg" width="80%" alt="Six frames of the GLOW poster: white start, green glass scarab bigger, huge rounded black title, dark green background with a mint title, scarab inside the letters and again underneath, and the halftone finish with a shadow behind the letters">
+</p>
+
+1. Make the subject way bigger
+2. Make the title huge, in a fat, rounded font
+3. Take your colours from the subject: background from its darkest shade, title from a bright one
+4. Put the subject inside the letters, and add it again underneath, with small text on top
+5. Add a halftone that fades away from the subject, with a shadow behind the letters
+
+Try it now, the cut-out is included:
+
+```bash
+python3 scripts/window_poster.py examples/window/scarab-cut.png --word GLOW --title 7BF5AE --bg 00140A --dots 0E8A50 \
+  --width 1066 --top 92 --dx 5 --number "NO. 10" --series "OBJECT SERIES  /  STAINED GLASS" --out out/glow
+```
+
+`out/glow/poster.png` is the poster. Move the subject with `--top` and `--dx`, and size it with `--width`. The rest is in
+[SKILL.md](SKILL.md#the-window-look). The prompts for all six bugs are in
+[prompts/chatgpt-subject.md](prompts/chatgpt-subject.md#window-set-glass-bugs-what-worked).
+
+<p align="center">
+<img src="examples/window/soar.jpg" width="13%"> <img src="examples/window/lurk.jpg" width="13%"> <img src="examples/window/dart.jpg" width="13%"> <img src="examples/window/glow.jpg" width="13%"> <img src="examples/window/coil.jpg" width="13%"> <img src="examples/window/buzz.jpg" width="13%"> <img src="examples/window/barb.jpg" width="13%">
+</p>
 
 ## Repeat the steps
 

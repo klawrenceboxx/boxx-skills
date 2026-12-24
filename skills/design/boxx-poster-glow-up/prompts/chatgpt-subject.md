@@ -79,3 +79,30 @@ Make TORA now. When I say "next", make the next one.
 | SARU | `D3189B` | `1D0218` | `F3BE6A` |
 | KUMA | `FFB400` | `1D1002` | `35E6EC` |
 | NEKO | `FF1C66` | `25030F` | `35E6EC` |
+
+## Window set: glass bugs (what worked)
+
+Attach `../examples/window/scarab-cut.png` (or your own first subject) and make one bug per message. Name the exact colour
+range and ask for thick shapes, because thin legs and wings get lost inside the letters.
+
+```
+Using the attached scarab as the exact style reference, make a [BUG] in the same faceted stained glass with dark metal leading. All the glass is shades of [COLOUR], from very dark to very bright. [BODY DETAILS]. Seen from directly above, perfectly symmetrical, whole body in frame, filling the frame. Transparent background, no text, no shadow. Portrait 3:4, highest resolution.
+```
+
+| Word | Bug | Colour | Body details | Title | Background | Dots |
+|---|---|---|---|---|---|---|
+| GLOW | Scarab | Green | The reference itself | `7BF5AE` | `00140A` | `0E8A50` |
+| SOAR | Butterfly | Blue | Wings fully open, large glass panes, legs hidden | `6FB4FF` | `000B24` | `1450C8` |
+| COIL | Centipede | Orange | Thick body curled into a wide S that fills the frame, one large pane per segment, chunky legs (leave out "perfectly symmetrical") | `FF9A3D` | `1C0A00` | `C24A00` |
+| BUZZ | Bee | Yellow | Big round body with bold light and dark stripes, wings spread wide, six legs | `FFD93B` | `171000` | `B88600` |
+| BARB | Scorpion | Red | Wide body, two big open claws at the top, eight legs, tail curling to one side (leave out "perfectly symmetrical") | `FF5A62` | `1C0205` | `B3122A` |
+| LURK | Spider | Purple | Large round body with big panes, eight thick legs spread wide | `B98BFF` | `10041F` | `6A2BC2` |
+| DART | Dragonfly | Pink | Thick body, big eyes, four wide wings fully open | `FF7AC8` | `1D0216` | `B8167F` |
+
+If one comes out too thin, reply: "Make the body thicker and the glass panes bigger."
+
+To describe the finish to an image model instead of using the script:
+
+```
+Halftone fade around the subject: round dots, largest right against its edges and shrinking to nothing as they move away. Inside the letters, dots darker than the letter colour, like a soft shadow. Behind the small subject at the bottom, dots brighter than the background, like a round spotlight. Shade the subject itself with dots too. Flat colours only, no gradients.
+```
