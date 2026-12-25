@@ -106,3 +106,24 @@ To describe the finish to an image model instead of using the script:
 ```
 Halftone fade around the subject: round dots, largest right against its edges and shrinking to nothing as they move away. Inside the letters, dots darker than the letter colour, like a soft shadow. Behind the small subject at the bottom, dots brighter than the background, like a round spotlight. Shade the subject itself with dots too. Flat colours only, no gradients.
 ```
+
+## Split set: foods
+
+Attach `../examples/split/habanero-cut.png` and make one food per message. The tilt matters: it has to follow the diagonal, from the
+top right down to the bottom left.
+
+```
+Use the attached habanero as the style reference: same glossy, super-detailed food photography, same light from the top left, same angle. Make a [FOOD]. It leans from the top right down to the bottom left and almost fills the frame. [DETAILS]. Whole subject visible, nothing cropped. Plain white background, no shadow, no text. Portrait 3:4.
+```
+
+| Word | Food | Details |
+|---|---|---|
+| HEAT | Habanero | The reference itself |
+| SWEET | Strawberry | Pointed end at the bottom left, green leaves at the top right |
+| ZEST | Lemon | Stem and two green leaves at the top right |
+| FLAKE | Croissant | Shiny golden layers, one end pointing at the bottom left |
+| RIPE | Avocado half | Cut side facing the camera, the pit still in |
+| JUICE | Bunch of grapes | Purple, water drops, a short green stem at the top right |
+| MELT | Chocolate and nut ice cream bar | One bite at the top right, wooden stick at the bottom left |
+
+Pick foods with at least two clear colours (a lemon and its leaf, an avocado and its pit). The page needs both.

@@ -1,6 +1,6 @@
 ---
 name: boxx-poster-glow-up
-description: Turn any product or character image into a bold editorial poster in 5 repeatable steps (subject bigger, title huge, colours from the subject, subject meets the title, a finishing effect such as halftone, neon glow, a 3D box or the subject showing through the letters), plus a set of variations and a grid. Use for a product poster, a "glow-up" reel's step frames, or a matching poster series.
+description: Turn any product or character image into a bold editorial poster in 5 repeatable steps (subject bigger, title huge, colours from the subject, subject meets the title, a finishing effect such as halftone, neon glow, a 3D box, the subject showing through the letters, or a split half-photo half-halftone page), plus a set of variations and a grid. Use for a product poster, a "glow-up" reel's step frames, or a matching poster series.
 ---
 
 # Poster glow-up in 5 steps
@@ -9,8 +9,8 @@ One subject, one word, five moves. Every step is one visible change, and the las
 frames work as a step-by-step reel as well as a finished poster.
 
 Scripts are in `scripts/` (Python 3 with Pillow, NumPy and OpenCV; `cutout.py` also needs `rembg onnxruntime`).
-Fonts are in `fonts/`: Anton for the halftone and neon looks, Alfa Slab One for the box look, Unbounded
-Black for the window look, JetBrains Mono for small text (all SIL Open Font License).
+Fonts are in `fonts/`: Anton for the halftone and neon looks, Alfa Slab One for the box and split looks,
+Unbounded Black for the window look, JetBrains Mono for small text (all SIL Open Font License).
 
 ## The 5 steps
 
@@ -23,10 +23,10 @@ Black for the window look, JetBrains Mono for small text (all SIL Open Font Lice
 | 04 | Make the subject interact with the title | `--interact front` (subject in front, hard offset shadows), `through` or `behind`; or `--stroke` (letters in front, outline only). Small header text on top |
 | 05 | Add a finishing effect | `--finish halftone` (dots grow down the page, off-register edge, grain), `grain` (film grain, vignette) or `neon` (glowing outline, glow behind the subject) |
 
-Four looks are shown in `examples/`: **halftone** (the candy set, `examples/*.jpg`), **neon** (the ROAR set,
-`examples/neon/`), **box** (the ONI set, `examples/box/`) and **window** (the GLOW set, `examples/window/`). The table above
-is the halftone and neon version. The box and window looks change steps 2, 4 and 5 and have their own scripts, see "The box
-look" and "The window look" below.
+Five looks are shown in `examples/`: **halftone** (the candy set, `examples/*.jpg`), **neon** (the ROAR set,
+`examples/neon/`), **box** (the ONI set, `examples/box/`), **window** (the GLOW set, `examples/window/`) and **split** (the
+HEAT set, `examples/split/`). The table above is the halftone and neon version. The box, window and split looks have their own
+scripts and their own version of the steps, see "The box look", "The window look" and "The split look" below.
 
 ## Workflow
 
@@ -167,6 +167,57 @@ mask), then a small copy underneath. Step 5 = turn the subject to one colour, th
 blur a dark copy of the subject behind it and halftone that too; for the shadow, copy the title behind itself, 16 px right
 and 20 px down, in the dot colour.
 
+## The split look
+
+<img src="examples/split/steps.jpg" width="70%">
+
+The page is split into two colours on a diagonal. Above the line the subject is a photo, below it is halftone, and the
+title looks cut out of the page.
+
+| Frame | Step | What changes |
+|---|---|---|
+| 01 | Make the subject way bigger | It fills the page, tilted, running from the top right to the bottom left |
+| 02 | Make the title huge, in a thick, blocky font, and slant it | Alfa Slab One, edge to edge, taller on the right than the left |
+| 03 | Split the background into two colours from the subject | Top = a strong colour. Bottom = a lighter one. Title = the darkest |
+| 04 | Duplicate the title, make it brighter, and slide it behind | The copy sits behind the title and the subject, 13 px right and 27 px down, with a thin pale edge, so the word looks cut out of the page |
+| 05 | Halftone below the line, and a glow behind it | The dots turn half the subject into print. The light comes from the top left and the corners go dark |
+
+```bash
+python3 scripts/split_poster.py examples/split/habanero-cut.png --word HEAT --title 8E1000 --top EE3C00 --bottom FFC000 \
+  --cutout FF5A10 --dots C42200 --invert --number "NO. 17" --out out/heat
+```
+
+That command runs as it is: `habanero-cut.png` is included. It writes `frame_00.png` to `frame_05.png`, `steps.png` and
+`poster.png` (2160x2880).
+
+- **Subject:** one simple object on a transparent or plain white background, leaning from the top right to the bottom left. White is
+  removed for you, so you can skip `cutout.py`.
+- **Five colours, all from the subject:** `--title` (almost black), `--top` (strong), `--bottom` (light), `--cutout`
+  (the brightest) and `--dots` (between the title and the top; worked out for you if you leave it out).
+- **Top and subject must differ.** A yellow lemon on a yellow page disappears, so ZEST takes its green from the leaf.
+- **Letter spacing:** pairs like A and T look further apart than they are. The script matches the gaps between the letters'
+  feet. By hand, that is kerning: click between the two letters and press Alt (Option on a Mac) and the left arrow.
+- **Word:** 4 or 5 letters. Five-letter words get slightly shorter letters so they are not squashed.
+- **`--invert`** puts the big dots on the light areas instead of the dark ones. HEAT uses it; the other six do not.
+- **Move the subject** with `--dx` and `--dy`, and size it with `--size`.
+- **One light.** The glow, the bright edge on the subject and the cutout all follow the same light at the top left. If you add
+  shadows by hand, make them fall down and to the right.
+
+| Word | Subject | `--title` | `--top` | `--bottom` | `--cutout` | `--dots` |
+|---|---|---|---|---|---|---|
+| HEAT | Habanero | `8E1000` | `EE3C00` | `FFC000` | `FF5A10` | `C42200` |
+| SWEET | Strawberry | `8E0026` | `F9457F` | `FFC2D2` | `FF3D5E` | `D4122E` |
+| ZEST | Lemon | `0C501A` | `4A9E1C` | `FFE01C` | `58BE2A` | `3C8A14` |
+| FLAKE | Croissant | `6A2006` | `A8400E` | `FFCB5C` | `F47A1E` | `A84408` |
+| RIPE | Avocado | `7A2C0A` | `62A81C` | `E2E45E` | `E8782A` | `4C7A12` |
+| JUICE | Grapes | `4A0C70` | `7E40CC` | `D4B0FA` | `F0429E` | `6E2098` |
+| MELT | Ice cream bar | `5E2210` | `F06A4C` | `FCE0B2` | `FF7A54` | `7A3416` |
+
+**Same look by hand:** step 2 = type the word, then slant it (Photoshop: Edit > Transform > Distort; in Figma or Canva, a
+plain rotation gets close). Step 4 = duplicate the title, change its colour, move it behind the subject, and nudge it down
+and right. Step 5 = duplicate the subject, use Photoshop's Color Halftone on the copy, and mask it so it only shows below the
+line; then put a big soft circle of light behind the subject and darken the corners.
+
 ## Rules
 
 - Every colour comes from the subject. No outside palette.
@@ -203,3 +254,10 @@ Window version:
 > How to make this. Make the subject way bigger. Make the title huge, in a fat, rounded font. Take your colours from
 > the photo. Put the subject inside the letters, and add it again underneath. Then add a halftone effect that fades away
 > from the subject, with shadows behind the letters. Repeat the steps and you get posters like these.
+
+Split version:
+
+> How to make this. Make the subject way bigger. Make the title huge, in a thick, blocky font, and slant it. Split the
+> background into two colours from the subject. Duplicate the title, make it brighter, and slide it behind, so it looks cut
+> out of the page. Then turn the bottom half of the subject into halftone, and add a glow behind it. Repeat the steps and
+> you get posters like these.

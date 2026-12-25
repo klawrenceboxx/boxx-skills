@@ -10,10 +10,10 @@ Any product or character image becomes a bold editorial poster in 5 steps:
 2. Make the title huge, in a tall heavy font
 3. Take your colours from the subject
 4. Make the subject interact with the title, and add small text on top
-5. Add a finishing effect: halftone, grain, neon glow or a 3D box
+5. Add a finishing effect: halftone, grain, neon glow, a 3D box or a half-photo, half-halftone page
 
-Four looks, all from the same 5 steps: [halftone](#run-it-yourself), [neon](#neon-version), [3D box](#3d-box-version) and
-[window](#window-version) (the subject inside the letters).
+Five looks, all built on the same 5 steps: [halftone](#run-it-yourself), [neon](#neon-version), [3D box](#3d-box-version),
+[window](#window-version) (the subject inside the letters) and [split](#split-version) (half photo, half halftone).
 
 ```bash
 npx skills add klawrenceboxx/boxx-skills --skill boxx-poster-glow-up
@@ -108,6 +108,33 @@ python3 scripts/window_poster.py examples/window/scarab-cut.png --word GLOW --ti
 
 <p align="center">
 <img src="examples/window/soar.jpg" width="13%"> <img src="examples/window/lurk.jpg" width="13%"> <img src="examples/window/dart.jpg" width="13%"> <img src="examples/window/glow.jpg" width="13%"> <img src="examples/window/coil.jpg" width="13%"> <img src="examples/window/buzz.jpg" width="13%"> <img src="examples/window/barb.jpg" width="13%">
+</p>
+
+## Split version
+
+<p align="center">
+<img src="examples/split/steps.jpg" width="80%" alt="Six frames of the HEAT poster: white start, orange habanero bigger, huge slanted black title, background split into red and yellow, a brighter copy of the title behind it, and the finish with halftone below the line and a glow">
+</p>
+
+1. Make the subject way bigger
+2. Make the title huge, in a thick, blocky font, and slant it
+3. Split the background into two colours from the subject
+4. Duplicate the title, make it brighter, and slide it behind, so it looks cut out of the page
+5. Turn the bottom half of the subject into halftone, and add a glow behind it
+
+Try it now, the cut-out is included:
+
+```bash
+python3 scripts/split_poster.py examples/split/habanero-cut.png --word HEAT --title 8E1000 --top EE3C00 --bottom FFC000 \
+  --cutout FF5A10 --dots C42200 --invert --number "NO. 17" --out out/heat
+```
+
+`out/heat/poster.png` is the poster. Your own subject can be on a plain white background: the script removes it. The colours
+for all seven posters are in [SKILL.md](SKILL.md#the-split-look), and the prompt for the foods is in
+[prompts/chatgpt-subject.md](prompts/chatgpt-subject.md#split-set-foods).
+
+<p align="center">
+<img src="examples/split/sweet.jpg" width="13%"> <img src="examples/split/zest.jpg" width="13%"> <img src="examples/split/flake.jpg" width="13%"> <img src="examples/split/heat.jpg" width="13%"> <img src="examples/split/ripe.jpg" width="13%"> <img src="examples/split/juice.jpg" width="13%"> <img src="examples/split/melt.jpg" width="13%">
 </p>
 
 ## Repeat the steps
