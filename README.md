@@ -32,9 +32,9 @@ Or copy a skill's folder into `~/.claude/skills/` (Claude Code) or `~/.agents/sk
 
 | Skill | What it does |
 |---|---|
-| [boxx-poster-glow-up](skills/design/boxx-poster-glow-up/) | Any product or character image into a bold editorial poster in 5 steps: subject bigger, title huge, colours from the subject, subject meets the title, then a finish (halftone, neon glow, a 3D box, the subject inside the letters, or a page that is half photo and half halftone). Includes the scripts, the ChatGPT prompts and five 7-poster example sets |
+| [boxx-poster-glow-up](skills/design/boxx-poster-glow-up/) | Any product or character image into a bold editorial poster in 5 steps: subject bigger, title huge, colours from the subject, subject meets the title, then a finish (halftone, neon glow, a 3D box, the subject inside the letters, a page that is half photo and half halftone, or a blur that drips down the page). Includes the scripts, the ChatGPT prompts and six 7-poster example sets |
 
 ## About
 
 Made by Kaleel Lawrence-Boxx at [Boxx Automations](https://boxxautomations.space). Fonts keep their own
-licences (Anton, Alfa Slab One, Unbounded and JetBrains Mono: SIL Open Font License, in each skill's `fonts/` folder).
+licences (Anton, Alfa Slab One, Unbounded, DM Serif Display and JetBrains Mono: SIL Open Font License, in each skill's `fonts/` folder).

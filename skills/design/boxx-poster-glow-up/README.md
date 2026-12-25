@@ -10,10 +10,11 @@ Any product or character image becomes a bold editorial poster in 5 steps:
 2. Make the title huge, in a tall heavy font
 3. Take your colours from the subject
 4. Make the subject interact with the title, and add small text on top
-5. Add a finishing effect: halftone, grain, neon glow, a 3D box or a half-photo, half-halftone page
+5. Add a finishing effect: halftone, grain, neon glow, a 3D box, a half-photo, half-halftone page or a blur that drips down the page
 
-Five looks, all built on the same 5 steps: [halftone](#run-it-yourself), [neon](#neon-version), [3D box](#3d-box-version),
-[window](#window-version) (the subject inside the letters) and [split](#split-version) (half photo, half halftone).
+Six looks, all built on the same 5 steps: [halftone](#run-it-yourself), [neon](#neon-version), [3D box](#3d-box-version),
+[window](#window-version) (the subject inside the letters), [split](#split-version) (half photo, half halftone) and
+[drip](#drip-version) (blurred straight down the page).
 
 ```bash
 npx skills add klawrenceboxx/boxx-skills --skill boxx-poster-glow-up
@@ -136,6 +137,35 @@ for all seven posters are in [SKILL.md](SKILL.md#the-split-look), and the prompt
 <p align="center">
 <img src="examples/split/sweet.jpg" width="13%"> <img src="examples/split/zest.jpg" width="13%"> <img src="examples/split/flake.jpg" width="13%"> <img src="examples/split/heat.jpg" width="13%"> <img src="examples/split/ripe.jpg" width="13%"> <img src="examples/split/juice.jpg" width="13%"> <img src="examples/split/melt.jpg" width="13%">
 </p>
+
+## Drip version
+
+<p align="center">
+<img src="examples/drip/steps.jpg" width="80%" alt="Six frames of the HUSH poster: white start, purple wisteria bigger, huge black slanted serif title, near-black purple background with a pale title, flowers in front of the letters with a shadow, and the finish with the flowers blurred straight down the page behind everything">
+</p>
+
+1. Make the subject way bigger
+2. Make the title huge, in a bold, slanted serif
+3. Take your colours from the subject, and darken the background
+4. Bring the subject in front of the title, and add a shadow so it lifts off the page
+5. Duplicate the subject, blur it straight down, and slide that behind everything
+
+Try it now, the cut-out is included:
+
+```bash
+python3 scripts/drip_poster.py examples/drip/wisteria-cut.png --word HUSH --bg 1A0222 --title F8DBFF \
+  --blur 782FA8 AE58DC D994EE --number "NO. 24" --out out/hush
+```
+
+`out/hush/poster.png` is the poster. The colours for all seven posters are in [SKILL.md](SKILL.md#the-drip-look), and the prompt
+for the subjects is in [prompts/chatgpt-subject.md](prompts/chatgpt-subject.md#drip-set-things-that-hang).
+
+<p align="center">
+<img src="examples/drip/wild.jpg" width="13%"> <img src="examples/drip/drift.jpg" width="13%"> <img src="examples/drip/fall.jpg" width="13%"> <img src="examples/drip/hush.jpg" width="13%"> <img src="examples/drip/flow.jpg" width="13%"> <img src="examples/drip/rain.jpg" width="13%"> <img src="examples/drip/lift.jpg" width="13%">
+</p>
+
+By hand (Photoshop, or Photopea, which is free in the browser): duplicate the subject, use Motion Blur at 90 degrees on the
+copy, stretch it down to the bottom of the page, and drag that layer under the title.
 
 ## Repeat the steps
 

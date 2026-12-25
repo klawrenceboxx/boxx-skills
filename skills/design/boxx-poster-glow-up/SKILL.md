@@ -1,6 +1,6 @@
 ---
 name: boxx-poster-glow-up
-description: Turn any product or character image into a bold editorial poster in 5 repeatable steps (subject bigger, title huge, colours from the subject, subject meets the title, a finishing effect such as halftone, neon glow, a 3D box, the subject showing through the letters, or a split half-photo half-halftone page), plus a set of variations and a grid. Use for a product poster, a "glow-up" reel's step frames, or a matching poster series.
+description: Turn any product or character image into a bold editorial poster in 5 repeatable steps (subject bigger, title huge, colours from the subject, subject meets the title, a finishing effect such as halftone, neon glow, a 3D box, the subject showing through the letters, a split half-photo half-halftone page, or a motion blur that drips down the page), plus a set of variations and a grid. Use for a product poster, a "glow-up" reel's step frames, or a matching poster series.
 ---
 
 # Poster glow-up in 5 steps
@@ -10,7 +10,7 @@ frames work as a step-by-step reel as well as a finished poster.
 
 Scripts are in `scripts/` (Python 3 with Pillow, NumPy and OpenCV; `cutout.py` also needs `rembg onnxruntime`).
 Fonts are in `fonts/`: Anton for the halftone and neon looks, Alfa Slab One for the box and split looks,
-Unbounded Black for the window look, JetBrains Mono for small text (all SIL Open Font License).
+Unbounded Black for the window look, DM Serif Display Italic for the drip look, JetBrains Mono for small text (all SIL Open Font License).
 
 ## The 5 steps
 
@@ -23,10 +23,10 @@ Unbounded Black for the window look, JetBrains Mono for small text (all SIL Open
 | 04 | Make the subject interact with the title | `--interact front` (subject in front, hard offset shadows), `through` or `behind`; or `--stroke` (letters in front, outline only). Small header text on top |
 | 05 | Add a finishing effect | `--finish halftone` (dots grow down the page, off-register edge, grain), `grain` (film grain, vignette) or `neon` (glowing outline, glow behind the subject) |
 
-Five looks are shown in `examples/`: **halftone** (the candy set, `examples/*.jpg`), **neon** (the ROAR set,
-`examples/neon/`), **box** (the ONI set, `examples/box/`), **window** (the GLOW set, `examples/window/`) and **split** (the
-HEAT set, `examples/split/`). The table above is the halftone and neon version. The box, window and split looks have their own
-scripts and their own version of the steps, see "The box look", "The window look" and "The split look" below.
+Six looks are shown in `examples/`: **halftone** (the candy set, `examples/*.jpg`), **neon** (the ROAR set,
+`examples/neon/`), **box** (the ONI set, `examples/box/`), **window** (the GLOW set, `examples/window/`), **split** (the
+HEAT set, `examples/split/`) and **drip** (the HUSH set, `examples/drip/`). The table above is the halftone and neon version. The box, window, split and drip looks have their own
+scripts and their own version of the steps, each in its own section below.
 
 ## Workflow
 
@@ -218,6 +218,55 @@ plain rotation gets close). Step 4 = duplicate the title, change its colour, mov
 and right. Step 5 = duplicate the subject, use Photoshop's Color Halftone on the copy, and mask it so it only shows below the
 line; then put a big soft circle of light behind the subject and darken the corners.
 
+## The drip look
+
+<img src="examples/drip/steps.jpg" width="70%">
+
+Something that hangs, in front of a slanted serif title, with a copy of it blurred straight down the page behind everything.
+No halftone.
+
+| Frame | Step | What changes |
+|---|---|---|
+| 01 | Make the subject way bigger | It fills the top half, and its thin parts hang almost to the bottom |
+| 02 | Make the title huge, in a bold, slanted serif | DM Serif Display Italic, edge to edge, just below the middle |
+| 03 | Take your colours from the subject, and darken the background | Title = its lightest colour. Background = a dark colour from it, darkened until it is almost black |
+| 04 | Bring the subject in front of the title, and add a shadow | Every strand crosses the letters. The shadow falls down and to the right |
+| 05 | Duplicate the subject, blur it straight down, slide it behind everything | The blur starts where the subject hangs and runs to the bottom of the page |
+
+```bash
+python3 scripts/drip_poster.py examples/drip/wisteria-cut.png --word HUSH --bg 1A0222 --title F8DBFF \
+  --blur 782FA8 AE58DC D994EE --number "NO. 24" --out out/hush
+```
+
+That command runs as it is: `wisteria-cut.png` is included. It writes `frame_00.png` to `frame_05.png`, `steps.png` and
+`poster.png` (2160x2880).
+
+- **Layer order, from the back:** background, blur, title, subject. If the blur is above the title, the word disappears.
+- **Subject:** heavy at the top, thin at the bottom, with clear gaps between the strands. Transparent or plain white, and with
+  no blur of its own. If the blur is already in the image, step 5 has nothing to add.
+- **The background is not in the picture.** The darkest petal is about `521051`, which is still too bright. Pick it, then drag it
+  down until it is almost black.
+- **`--blur`** takes three shades of the subject: dark, middle, light.
+- **Keep the sides dark.** They frame the poster. A blur from edge to edge starts to look like a curtain.
+- **Word:** 4 or 5 letters with thick strokes. Thin letters get lost behind the strands.
+- **Thick subjects hide the word.** Name those letters in `--behind` and they come to the front. Then use `--strand` to bring one or
+  two thin parts back over them, so it still looks woven: a list of points along the strand, in pixels of your image.
+- **Letter spacing:** `--gaps=-22` pulls the second letter closer to the first (F and A look too far apart without it).
+
+| Word | Subject | `--bg` | `--title` | `--blur` | Extra |
+|---|---|---|---|---|---|
+| HUSH | Wisteria | `1A0222` | `F8DBFF` | `782FA8 AE58DC D994EE` | |
+| WILD | Fern | `03160C` | `E2FFC9` | `1C6B16 5DBB1E B8F25A` | |
+| FLOW | Betta fish | `05042A` | `DCEBFF` | `1B2FB8 4A6CF5 B9B4FF` | `--behind FLOW`, two `--strand` |
+| DRIFT | Jellyfish | `021A1C` | `D3FFF0` | `0B6B66 25B49C A6F2CF` | `--size .95 --dy 46 --behind RIF`, two `--strand` |
+| FALL | Parachute | `22030A` | `FFD9D2` | `8E0A1C E0202F FF7566` | `--gaps=-22` |
+| RAIN | Storm cloud | `101216` | `F2F4F8` | `4A4F59 8E95A3 E4E8F0` | |
+| LIFT | Kite | `230A02` | `FFF0C4` | `9A3206 F07A18 FFCB55` | `--gaps=0,0,-14 --behind IF` |
+
+**Same look by hand** (Photoshop, or Photopea, which is free in the browser): step 4 = drag the title under the subject, and give
+the subject a drop shadow. Step 5 = duplicate the subject, Filter > Blur > Motion Blur, angle 90, as long as it goes, then stretch
+the copy down to the bottom of the page and drag it under the title. Too faint? Duplicate the blurred layer.
+
 ## Rules
 
 - Every colour comes from the subject. No outside palette.
@@ -261,3 +310,10 @@ Split version:
 > background into two colours from the subject. Duplicate the title, make it brighter, and slide it behind, so it looks cut
 > out of the page. Then turn the bottom half of the subject into halftone, and add a glow behind it. Repeat the steps and
 > you get posters like these.
+
+Drip version:
+
+> How to make this. Make the subject way bigger. Make the title huge, in a bold, slanted serif. Take your colours from the
+> flowers, and darken the background. Bring the flowers in front of the title, and add a shadow so they lift off the page.
+> Then duplicate the flowers, blur them straight down, and then slide that behind everything else. Repeat the steps and you
+> get posters like these.

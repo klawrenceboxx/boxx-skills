@@ -127,3 +127,24 @@ Use the attached habanero as the style reference: same glossy, super-detailed fo
 | MELT | Chocolate and nut ice cream bar | One bite at the top right, wooden stick at the bottom left |
 
 Pick foods with at least two clear colours (a lemon and its leaf, an avocado and its pit). The page needs both.
+
+## Drip set: things that hang
+
+Attach `../examples/drip/wisteria-cut.png` and make one subject per message.
+
+```
+Use the attached image as the style reference: same level of detail, same light, same layout, same transparent background. Make a [SUBJECT]. The heavy part fills the top half, almost edge to edge. From it, 5 to 8 long, thin [STRANDS] hang down at different lengths, with clear empty gaps between them. The longest ones nearly reach the bottom of the image. Every strand is attached at the top, no floating pieces. Everything in sharp focus from top to bottom: no motion blur, no haze, no glow. Transparent background with clean edges, no shadow, no text. Portrait 3:4.
+```
+
+| Word | Subject | Strands |
+|---|---|---|
+| HUSH | Wisteria branch | Flower strands. The reference itself |
+| WILD | Fern | Vines with small round leaves |
+| FLOW | Blue betta fish, seen from the side | Long fins, plus two thin trailing ones |
+| DRIFT | Teal jellyfish | Ruffled arms and thin tentacles |
+| FALL | Red parachute, seen from below | Cords, plus two loose ribbons |
+| RAIN | Storm cloud | Lines of raindrops (these can float) |
+| LIFT | Orange silk kite | Ribbons |
+
+This is a tidied-up template, not the word-for-word prompts behind the examples. If ChatGPT adds the blur anyway, ask for the same
+image again with "remove all the motion blur, everything in sharp focus".
