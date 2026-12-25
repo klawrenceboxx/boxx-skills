@@ -242,8 +242,8 @@ That command runs as it is: `wisteria-cut.png` is included. It writes `frame_00.
 `poster.png` (2160x2880).
 
 - **Layer order, from the back:** background, blur, title, subject. If the blur is above the title, the word disappears.
-- **Subject:** heavy at the top, thin at the bottom, with clear gaps between the strands. Transparent or plain white, and with
-  no blur of its own. If the blur is already in the image, step 5 has nothing to add.
+- **Subject:** heavy at the top, thin at the bottom, with clear gaps between the strands. Ask for a transparent
+  background: plain white works too, but can leave pale specks between fine leaves. No blur of its own. If the blur is already in the image, step 5 has nothing to add.
 - **The background is not in the picture.** The darkest petal is about `521051`, which is still too bright. Pick it, then drag it
   down until it is almost black.
 - **`--blur`** takes three shades of the subject: dark, middle, light.

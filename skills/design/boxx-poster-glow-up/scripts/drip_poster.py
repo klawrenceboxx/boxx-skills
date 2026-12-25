@@ -75,14 +75,18 @@ def load(path):
     if src.shape[2] == 4 and (src[..., 3] < 20).mean() > .02:
         a = np.clip((src[..., 3].astype(np.float32) / 255 - .06) / .9, 0, 1)
     else:
-        n, lab, st, _ = cv2.connectedComponentsWithStats((col.min(2) > 244).astype(np.uint8), connectivity=4)
-        hh, ww = lab.shape
-        rim = set(lab[0]) | set(lab[-1]) | set(lab[:, 0]) | set(lab[:, -1])
-        bg = np.isin(lab, [i for i in range(1, n) if i in rim or st[i, 4] > hh * ww * .00013]).astype(np.float32)
+        n, lab, st, _ = cv2.connectedComponentsWithStats((col.min(2) > 240).astype(np.uint8), connectivity=4)
+        bg = np.isin(lab, [i for i in range(1, n) if st[i, 4] > 8]).astype(np.uint8)          # also the small gaps between leaves
         if bg.mean() < .02:
             raise SystemExit('the subject needs a transparent or plain white background: run cutout.py first')
-        a = 1 - cv2.GaussianBlur(cv2.dilate(bg, np.ones((3, 3))), (0, 0), 1.1)
-        a = np.clip((a - .35) / .6, 0, 1)
+        # the rim is part subject, part white: work out how much of each, then take the white back out of the colour
+        rim = cv2.dilate(bg, np.ones((7, 7))) * (1 - bg)
+        core = (1 - bg - rim).astype(np.float32)
+        near = cv2.GaussianBlur(col * core[..., None], (0, 0), 4) / np.maximum(cv2.GaussianBlur(core, (0, 0), 4), 1e-3)[..., None]
+        part = np.clip((255. - col.min(2)) / np.maximum(255 - near.min(2), 40), 0, 1)
+        a = np.where(rim > 0, np.clip((part - .12) / .8, 0, 1), 1 - bg).astype(np.float32)
+        clean = np.clip((col - 255. * (1 - part[..., None])) / np.maximum(part, .25)[..., None], 0, 255)
+        col = np.where(rim[..., None] > 0, clean, col)
     n, lab, st, _ = cv2.connectedComponentsWithStats((a > .15).astype(np.uint8))
     if n < 2:
         raise SystemExit('the subject image is empty')
