@@ -10,11 +10,11 @@ Any product or character image becomes a bold editorial poster in 5 steps:
 2. Make the title huge, in a tall heavy font
 3. Take your colours from the subject
 4. Make the subject interact with the title, and add small text on top
-5. Add a finishing effect: halftone, grain, neon glow, a 3D box, a half-photo, half-halftone page or a blur that drips down the page
+5. Add a finishing effect: halftone, grain, neon glow, a 3D box, a half-photo, half-halftone page, a blur that drips down the page or square glass
 
-Six looks, all built on the same 5 steps: [halftone](#run-it-yourself), [neon](#neon-version), [3D box](#3d-box-version),
-[window](#window-version) (the subject inside the letters), [split](#split-version) (half photo, half halftone) and
-[drip](#drip-version) (blurred straight down the page).
+Seven looks, all built on the same 5 steps: [halftone](#run-it-yourself), [neon](#neon-version), [3D box](#3d-box-version),
+[window](#window-version) (the subject inside the letters), [split](#split-version) (half photo, half halftone),
+[drip](#drip-version) (blurred straight down the page) and [glass](#glass-version) (broken into tiny mirrors).
 
 ```bash
 npx skills add klawrenceboxx/boxx-skills --skill boxx-poster-glow-up
@@ -166,6 +166,42 @@ for the subjects is in [prompts/chatgpt-subject.md](prompts/chatgpt-subject.md#d
 
 By hand (Photoshop, or Photopea, which is free in the browser): duplicate the subject, use Motion Blur at 90 degrees on the
 copy, stretch it down to the bottom of the page, and drag that layer under the title.
+
+## Glass version
+
+<p align="center">
+<img src="examples/glass/steps.jpg" width="80%" alt="Six frames of the VEIL poster: white start, purple calla lily bigger, huge black serif title behind it, near-black purple background with a pale title, title in front with a soft shadow, and the finish with square glass over everything behind the title">
+</p>
+
+1. Make the subject way bigger
+2. Make the title huge, in a bold serif
+3. Take your colours from the subject, and darken the background
+4. Bring the title in front, and add a soft shadow so it lifts off the page
+5. Add square glass over everything behind the title, so the subject breaks into tiny mirrors
+
+Try it now, the cut-out is included:
+
+```bash
+python3 scripts/glass_poster.py examples/glass/lily-cut.png --word VEIL --bg 230020 --title EFDFFC \
+  --size 1.243 --dx -36 --dy 55 --turn 1.9 --track 26 --no-patch --number "NO. 31" --out out/veil
+```
+
+`out/veil/poster.png` is the poster. The settings for all seven posters are in [SKILL.md](SKILL.md#the-glass-look), and the prompt
+for the subjects is in [prompts/chatgpt-subject.md](prompts/chatgpt-subject.md#glass-set-one-colour-one-bright-accent).
+
+<p align="center">
+<img src="examples/glass/pearl.jpg" width="13%"> <img src="examples/glass/flare.jpg" width="13%"> <img src="examples/glass/tide.jpg" width="13%"> <img src="examples/glass/veil.jpg" width="13%"> <img src="examples/glass/pose.jpg" width="13%"> <img src="examples/glass/venom.jpg" width="13%"> <img src="examples/glass/crest.jpg" width="13%">
+</p>
+
+**Same look by hand in Photoshop** (2160x2880 page). Unzip [glass/square-glass-photoshop.zip](glass/square-glass-photoshop.zip) first; it holds
+the glass as two files.
+
+1. Keep the title on its own layer at the top. Merge the subject and the background into one layer under it.
+2. With that merged layer selected: Filter > Distort > Displace. Horizontal 40, vertical 40, Stretch To Fit, Repeat Edge Pixels. Pick
+   `square-glass-map.psd`. The picture breaks into squares.
+3. Put `square-glass-shine.png` right above that layer, fill the page with it, and set its blend mode to Overlay. Now each square catches
+   the light.
+4. Title shadow: a drop shadow that falls up and to the right (angle about -135), soft, in black.
 
 ## Repeat the steps
 

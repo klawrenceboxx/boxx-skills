@@ -1,6 +1,6 @@
 ---
 name: boxx-poster-glow-up
-description: Turn any product or character image into a bold editorial poster in 5 repeatable steps (subject bigger, title huge, colours from the subject, subject meets the title, a finishing effect such as halftone, neon glow, a 3D box, the subject showing through the letters, a split half-photo half-halftone page, or a motion blur that drips down the page), plus a set of variations and a grid. Use for a product poster, a "glow-up" reel's step frames, or a matching poster series.
+description: Turn any product or character image into a bold editorial poster in 5 repeatable steps (subject bigger, title huge, colours from the subject, subject meets the title, a finishing effect such as halftone, neon glow, a 3D box, the subject showing through the letters, a split half-photo half-halftone page, a motion blur that drips down the page, or square glass), plus a set of variations and a grid. Use for a product poster, a "glow-up" reel's step frames, or a matching poster series.
 ---
 
 # Poster glow-up in 5 steps
@@ -10,7 +10,7 @@ frames work as a step-by-step reel as well as a finished poster.
 
 Scripts are in `scripts/` (Python 3 with Pillow, NumPy and OpenCV; `cutout.py` also needs `rembg onnxruntime`).
 Fonts are in `fonts/`: Anton for the halftone and neon looks, Alfa Slab One for the box and split looks,
-Unbounded Black for the window look, DM Serif Display Italic for the drip look, JetBrains Mono for small text (all SIL Open Font License).
+Unbounded Black for the window look, DM Serif Display Italic for the drip look, Playfair Display for the glass look, JetBrains Mono for small text (all SIL Open Font License).
 
 ## The 5 steps
 
@@ -23,9 +23,9 @@ Unbounded Black for the window look, DM Serif Display Italic for the drip look, 
 | 04 | Make the subject interact with the title | `--interact front` (subject in front, hard offset shadows), `through` or `behind`; or `--stroke` (letters in front, outline only). Small header text on top |
 | 05 | Add a finishing effect | `--finish halftone` (dots grow down the page, off-register edge, grain), `grain` (film grain, vignette) or `neon` (glowing outline, glow behind the subject) |
 
-Six looks are shown in `examples/`: **halftone** (the candy set, `examples/*.jpg`), **neon** (the ROAR set,
+Seven looks are shown in `examples/`: **halftone** (the candy set, `examples/*.jpg`), **neon** (the ROAR set,
 `examples/neon/`), **box** (the ONI set, `examples/box/`), **window** (the GLOW set, `examples/window/`), **split** (the
-HEAT set, `examples/split/`) and **drip** (the HUSH set, `examples/drip/`). The table above is the halftone and neon version. The box, window, split and drip looks have their own
+HEAT set, `examples/split/`), **drip** (the HUSH set, `examples/drip/`) and **glass** (the VEIL set, `examples/glass/`). The table above is the halftone and neon version. The box, window, split, drip and glass looks have their own
 scripts and their own version of the steps, each in its own section below.
 
 ## Workflow
@@ -267,6 +267,61 @@ That command runs as it is: `wisteria-cut.png` is included. It writes `frame_00.
 the subject a drop shadow. Step 5 = duplicate the subject, Filter > Blur > Motion Blur, angle 90, as long as it goes, then stretch
 the copy down to the bottom of the page and drag it under the title. Too faint? Duplicate the blurred layer.
 
+## The glass look
+
+<img src="examples/glass/steps.jpg" width="70%">
+
+A flat serif title in front, and square glass over everything behind it, so the subject breaks into tiny mirrors. No halftone.
+
+| Frame | Step | What changes |
+|---|---|---|
+| 01 | Make the subject way bigger | It fills the page and runs off the edges |
+| 02 | Make the title huge, in a bold serif | Playfair Display, edge to edge, just below the middle. Behind the subject for now |
+| 03 | Take your colours from the subject, and darken the background | Background = its main colour, darkened until it is almost black. Title = a very light tint of it, or its small bright colour |
+| 04 | Bring the title in front, and add a soft shadow | The shadow falls up and to the right, so the word lifts off the page |
+| 05 | Add square glass over everything behind the title | Each square is a tiny pyramid: it moves the picture and catches the light. The title stays flat and sharp |
+
+```bash
+python3 scripts/glass_poster.py examples/glass/lily-cut.png --word VEIL --bg 230020 --title EFDFFC \
+  --size 1.243 --dx -36 --dy 55 --turn 1.9 --track 26 --no-patch --number "NO. 31" --out out/veil
+```
+
+That command runs as it is: `lily-cut.png` is included. It writes `frame_00.png` to `frame_05.png`, `steps.png` and
+`poster.png` (2160x2880).
+
+- **Layer order, from the back:** background, subject, glass, shadow, title. Glass on top of the title makes the word hard to read.
+- **Cover the whole page with the glass,** not only the subject. The plain background needs the squares too, just softer.
+- **Subject:** one big, simple shape, one main colour and one small bright colour (a purple flower with a gold centre). Transparent
+  background; if yours has none, run `cutout.py` first.
+- **`--glass`** is the size of the squares. `0.65` is the one used here. Bigger looks blocky, smaller looks like fabric.
+- **`--calm X,Y,R,K`** makes the glass gentler on one spot, in page pixels. Use it on an eye, or it turns into noise.
+- **Dark subject:** `--gamma` below 1 lifts the shadows, `--gain` above 1 brightens it.
+- **Word:** 4 or 5 letters.
+- **`--glass-files`** also writes the two Photoshop files at the size you chose.
+
+| Word | Subject | `--bg` | `--title` | Extra |
+|---|---|---|---|---|
+| VEIL | Calla lily | `230020` | `EFDFFC` | `--size 1.243 --dx -36 --dy 55 --turn 1.9 --track 26 --no-patch` |
+| FLARE | Anthurium | `260004` | `FFEDB8` | `--size 1.176 --dx -44 --dy 14 --gamma 0.92 --gain 1.18` |
+| VENOM | Viper | `03190A` | `EAF7C4` | `--size 1.207 --dx -9 --dy 114 --gamma 0.86 --gain 1.25 --calm 700,265,85,0.75` |
+| POSE | Flamingo | `470C16` | `FFE6DE` | `--size 1.176 --dx -12 --dy 202 --gamma 0.98 --gain 1.1 --calm 425,385,80,0.8 --track 30 --no-patch` |
+| PEARL | Oyster shell | `030830` | `EDF0FF` | `--size 1.076 --dx 4 --dy 30 --gamma 0.86 --gain 1.25 --calm 535,1158,125,0.7` |
+| CREST | Cockatoo | `261A00` | `FFDD2E` | `--size 1.106 --dx -1 --dy -29 --gamma 1.08 --gain 1.02 --calm 690,610,85,0.75` |
+| TIDE | Nautilus | `001D20` | `FFE3C9` | `--size 1.257 --dx 51 --dy -260 --gamma 0.9 --gain 1.18 --calm 385,430,190,0.6 --track 30` |
+
+The last six are listed for their settings; make your own subjects with the prompt in `prompts/chatgpt-subject.md`, and nudge `--dx`
+and `--dy` to fit.
+
+**Same look by hand in Photoshop** (2160x2880 page). Unzip [glass/square-glass-photoshop.zip](glass/square-glass-photoshop.zip) first; it holds
+the glass as two files.
+
+1. Keep the title on its own layer at the top. Merge the subject and the background into one layer under it.
+2. With that merged layer selected: Filter > Distort > Displace. Horizontal 40, vertical 40, Stretch To Fit, Repeat Edge Pixels. Pick
+   `square-glass-map.psd`. The picture breaks into squares.
+3. Put `square-glass-shine.png` right above that layer, fill the page with it, and set its blend mode to Overlay. Now each square catches
+   the light.
+4. Title shadow: a drop shadow that falls up and to the right (angle about -135), soft, in black.
+
 ## Rules
 
 - Every colour comes from the subject. No outside palette.
@@ -317,3 +372,10 @@ Drip version:
 > flowers, and darken the background. Bring the flowers in front of the title, and add a shadow so they lift off the page.
 > Then duplicate the flowers, blur them straight down, and then slide that behind everything else. Repeat the steps and you
 > get posters like these.
+
+Glass version:
+
+> How to make this. Make the subject way bigger. Make the title huge, in a bold serif. Take your colours from the flower, and
+> darken the background. Bring the title in front of the flower, and add a soft shadow so it lifts off the page. Then add a
+> square glass effect to everything behind the title, so the flower breaks into tiny mirrors. Repeat the steps and you get
+> posters like these.

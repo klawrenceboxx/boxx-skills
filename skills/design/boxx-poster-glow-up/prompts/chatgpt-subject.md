@@ -148,3 +148,30 @@ Use the attached image as the style reference: same level of detail, same light,
 
 This is a tidied-up template, not the word-for-word prompts behind the examples. If ChatGPT adds the blur anyway, ask for the same
 image again with "remove all the motion blur, everything in sharp focus".
+
+## Glass set: one colour, one bright accent
+
+Attach `../examples/glass/lily-cut.png`. This prompt made all six subjects in one go. Swap the list for your own.
+
+```
+Use the attached flower as the style reference: same realistic detail, dramatic lighting, rich colour and level of polish.
+
+Generate 6 separate images, vertical 3:4, one subject each. Never combine them.
+
+1. FLARE: a glossy red anthurium flower with a bright yellow spike
+2. VENOM: a coiled emerald green viper, head raised, with bright gold eyes
+3. POSE: a coral pink flamingo, head and long curved neck only, with a black-tipped beak
+4. PEARL: an open deep blue oyster shell with one glowing white pearl inside
+5. CREST: a white cockatoo, head and shoulders, with a bright yellow crest fanned open
+6. TIDE: a teal nautilus shell with a bright orange opening
+
+Rules for all 6:
+- One main colour plus one small, bright accent colour, as described.
+- One big, simple shape that is easy to recognise at phone size.
+- The whole subject is visible, with space around every edge.
+- Clean, sharp edges.
+- Transparent background, PNG. No black or white background.
+- No text, shadow, glow, blur, glass or poster design.
+```
+
+If one comes back on black: "Same image, transparent background, change nothing else."
