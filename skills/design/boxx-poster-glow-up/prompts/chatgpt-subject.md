@@ -175,3 +175,32 @@ Rules for all 6:
 ```
 
 If one comes back on black: "Same image, transparent background, change nothing else."
+
+## Ghost set: dark subject, two bright accents
+
+Attach `../examples/ghost/glove-cut.png`. This prompt made all six subjects in one go. Swap the list for your own: one dark main colour,
+one warm accent and one cool accent each, because the two accents become the two halftone copies.
+
+```
+Use the attached boxing glove as the style reference: same realistic detail, studio lighting, rich colour and level of polish.
+
+Generate 6 separate images, vertical 3:4, one subject each. Never combine them.
+
+1. DUNK: a black basketball with one bright orange panel and one purple panel
+2. LOUD: a black electric guitar body and neck, tilted, with a red pickguard and turquoise details
+3. RACE: a dark green motorcycle helmet, three-quarter view, with hot pink and lime stripes and a solid dark visor
+4. FLASH: a black vintage camera, front view, with a yellow stripe and a blue lens reflection
+5. ROLL: a dark purple roller skate, side view, with pink wheels and yellow laces
+6. CLAW: a dark navy lobster claw, upright, with bright orange tips and teal markings
+
+Rules for all 6:
+- One dark main colour plus the two bright accent colours described, and small cream details like the glove has.
+- One big, solid shape that is easy to recognise at phone size.
+- The whole subject is visible, with space around every edge.
+- Clean, sharp edges.
+- Transparent background, PNG. No black or white background.
+- No logos, brand names, team marks, numbers or text.
+- No shadow, glow, blur, dots or poster design.
+```
+
+If one comes back on black: "Same image, transparent background, change nothing else."

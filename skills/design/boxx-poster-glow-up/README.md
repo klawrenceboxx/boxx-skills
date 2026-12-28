@@ -10,11 +10,12 @@ Any product or character image becomes a bold editorial poster in 5 steps:
 2. Make the title huge, in a tall heavy font
 3. Take your colours from the subject
 4. Make the subject interact with the title, and add small text on top
-5. Add a finishing effect: halftone, grain, neon glow, a 3D box, a half-photo, half-halftone page, a blur that drips down the page or square glass
+5. Add a finishing effect: halftone, grain, neon glow, a 3D box, a half-photo, half-halftone page, a blur that drips down the page, square glass or two halftone copies in two colours
 
-Seven looks, all built on the same 5 steps: [halftone](#run-it-yourself), [neon](#neon-version), [3D box](#3d-box-version),
+Eight looks, all built on the same 5 steps: [halftone](#run-it-yourself), [neon](#neon-version), [3D box](#3d-box-version),
 [window](#window-version) (the subject inside the letters), [split](#split-version) (half photo, half halftone),
-[drip](#drip-version) (blurred straight down the page) and [glass](#glass-version) (broken into tiny mirrors).
+[drip](#drip-version) (blurred straight down the page), [glass](#glass-version) (broken into tiny mirrors) and
+[ghost](#ghost-version) (two halftone copies behind the subject).
 
 ```bash
 npx skills add klawrenceboxx/boxx-skills --skill boxx-poster-glow-up
@@ -202,6 +203,40 @@ the glass as two files.
 3. Put `square-glass-shine.png` right above that layer, fill the page with it, and set its blend mode to Overlay. Now each square catches
    the light.
 4. Title shadow: a drop shadow that falls up and to the right (angle about -135), soft, in black.
+
+## Ghost version
+
+<p align="center">
+<img src="examples/ghost/steps.jpg" width="80%" alt="Six frames of the CLASH poster: white start, navy boxing glove bigger, huge black title, cream page with a cream title, letters turned navy where they leave the glove, and the finish with a red and a blue halftone copy of the glove behind it">
+</p>
+
+1. Make the subject way bigger
+2. Make the title huge, in a fat, heavy font
+3. Take your colours from the subject
+4. Turn the letters dark wherever they leave the subject, so you can read the whole word
+5. Put a big copy on each side, one warm and one cool, and turn both into halftone dots
+
+Try it now, the cut-out is included:
+
+```bash
+python3 scripts/ghost_poster.py examples/ghost/glove-cut.png --word CLASH --left F0262B --right 1C57D6 --ink 04103F \
+  --width 795 --y 845 --word-y 770 --word-height 258 --lift 1.15 --number "NO. 38" --out out/clash
+```
+
+`out/clash/poster.png` is the poster. The settings for all seven posters are in [SKILL.md](SKILL.md#the-ghost-look), and the prompt
+for the subjects is in [prompts/chatgpt-subject.md](prompts/chatgpt-subject.md#ghost-set-dark-subject-two-bright-accents).
+
+<p align="center">
+<img src="examples/ghost/claw.jpg" width="13%"> <img src="examples/ghost/loud.jpg" width="13%"> <img src="examples/ghost/race.jpg" width="13%"> <img src="examples/ghost/clash.jpg" width="13%"> <img src="examples/ghost/flash.jpg" width="13%"> <img src="examples/ghost/roll.jpg" width="13%"> <img src="examples/ghost/dunk.jpg" width="13%">
+</p>
+
+**Same look by hand** (Photoshop, or Photopea, which is free in the browser):
+
+1. Letters: make the title cream. Duplicate it, make the copy dark, and put it *behind* the subject. The cream one stays in front, with a
+   clipping mask to the subject, so it only shows on it.
+2. Copies: duplicate the subject twice, about a third bigger, and slide one left and one right, behind everything except the page.
+3. Dots: make each copy black and white, then Filter > Pixelate > Color Halftone (radius about 24 on a 2160 px wide page, all four angles
+   the same). Colour one warm and one cool with a Gradient Map from your colour to white, and set both layers to Multiply.
 
 ## Repeat the steps
 

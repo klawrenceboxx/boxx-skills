@@ -1,6 +1,6 @@
 ---
 name: boxx-poster-glow-up
-description: Turn any product or character image into a bold editorial poster in 5 repeatable steps (subject bigger, title huge, colours from the subject, subject meets the title, a finishing effect such as halftone, neon glow, a 3D box, the subject showing through the letters, a split half-photo half-halftone page, a motion blur that drips down the page, or square glass), plus a set of variations and a grid. Use for a product poster, a "glow-up" reel's step frames, or a matching poster series.
+description: Turn any product or character image into a bold editorial poster in 5 repeatable steps (subject bigger, title huge, colours from the subject, subject meets the title, a finishing effect such as halftone, neon glow, a 3D box, the subject showing through the letters, a split half-photo half-halftone page, a motion blur that drips down the page, square glass, or two halftone copies in two colours), plus a set of variations and a grid. Use for a product poster, a "glow-up" reel's step frames, or a matching poster series.
 ---
 
 # Poster glow-up in 5 steps
@@ -10,7 +10,7 @@ frames work as a step-by-step reel as well as a finished poster.
 
 Scripts are in `scripts/` (Python 3 with Pillow, NumPy and OpenCV; `cutout.py` also needs `rembg onnxruntime`).
 Fonts are in `fonts/`: Anton for the halftone and neon looks, Alfa Slab One for the box and split looks,
-Unbounded Black for the window look, DM Serif Display Italic for the drip look, Playfair Display for the glass look, JetBrains Mono for small text (all SIL Open Font License).
+Unbounded Black for the window look, DM Serif Display Italic for the drip look, Playfair Display for the glass look, Archivo for the ghost look, JetBrains Mono for small text (all SIL Open Font License).
 
 ## The 5 steps
 
@@ -23,9 +23,9 @@ Unbounded Black for the window look, DM Serif Display Italic for the drip look, 
 | 04 | Make the subject interact with the title | `--interact front` (subject in front, hard offset shadows), `through` or `behind`; or `--stroke` (letters in front, outline only). Small header text on top |
 | 05 | Add a finishing effect | `--finish halftone` (dots grow down the page, off-register edge, grain), `grain` (film grain, vignette) or `neon` (glowing outline, glow behind the subject) |
 
-Seven looks are shown in `examples/`: **halftone** (the candy set, `examples/*.jpg`), **neon** (the ROAR set,
+Eight looks are shown in `examples/`: **halftone** (the candy set, `examples/*.jpg`), **neon** (the ROAR set,
 `examples/neon/`), **box** (the ONI set, `examples/box/`), **window** (the GLOW set, `examples/window/`), **split** (the
-HEAT set, `examples/split/`), **drip** (the HUSH set, `examples/drip/`) and **glass** (the VEIL set, `examples/glass/`). The table above is the halftone and neon version. The box, window, split, drip and glass looks have their own
+HEAT set, `examples/split/`), **drip** (the HUSH set, `examples/drip/`), **glass** (the VEIL set, `examples/glass/`) and **ghost** (the CLASH set, `examples/ghost/`). The table above is the halftone and neon version. The box, window, split, drip, glass and ghost looks have their own
 scripts and their own version of the steps, each in its own section below.
 
 ## Workflow
@@ -322,6 +322,57 @@ the glass as two files.
    the light.
 4. Title shadow: a drop shadow that falls up and to the right (angle about -135), soft, in black.
 
+## The ghost look
+
+<img src="examples/ghost/steps.jpg" width="70%">
+
+Two big copies of the subject stand behind it, one warm and one cool, both printed as halftone dots. The title runs across the
+subject and changes colour where it leaves it.
+
+| Frame | Step | What changes |
+|---|---|---|
+| 01 | Make the subject way bigger | It fills most of the page, with room on both sides for the copies |
+| 02 | Make the title huge, in a fat, heavy font | Archivo at its heaviest, edge to edge, across the subject. Plain black for now |
+| 03 | Take your colours from the subject | Page and title = the cream of its trim. The ends of the word disappear into the page, and step 4 fixes that |
+| 04 | Turn the letters dark wherever they leave the subject | Dark = the subject's main colour, almost black. Now the whole word reads. Small text on top |
+| 05 | Put a big copy on each side, one per colour, and turn both into halftone dots | The two colours are the bright accents on the subject |
+
+```bash
+python3 scripts/ghost_poster.py examples/ghost/glove-cut.png --word CLASH --left F0262B --right 1C57D6 --ink 04103F \
+  --width 795 --y 845 --word-y 770 --word-height 258 --lift 1.15 --number "NO. 38" --out out/clash
+```
+
+That command runs as it is: `glove-cut.png` is included. It writes `frame_00.png` to `frame_05.png`, `steps.png` and
+`poster.png` (2160x2880).
+
+- **Layer order, from the back:** page, left copy, right copy, subject, title. The copies are on Multiply, so they go dark where they cross.
+- **Do not make the subject too big.** If it fills the page it hides the copies, and the last step looks small. `--width` is about 800 to 880.
+- **Subject:** one dark, solid shape with two bright accents, one warm and one cool (a navy glove with red; a green helmet with pink and
+  lime). Transparent background; if yours has none, run `cutout.py` first.
+- **`--spread`** slides the copies further out, **`--copies`** makes them bigger, and **`--cell`** makes the dots bigger.
+- **Word:** 4 or 5 letters. `--word-height 258` for five, 300 for four. Move it with `--word-y`, away from the part people need to see.
+- **Black subject, black letters:** the ends of the word can blend into it. Make the subject narrower, so more of each end sits on the colour.
+
+| Word | Subject | `--left` | `--right` | `--ink` | Extra |
+|---|---|---|---|---|---|
+| CLASH | Boxing glove | `F0262B` | `1C57D6` | `04103F` | `--width 795 --y 845 --word-y 770 --word-height 258 --lift 1.15` |
+| CLAW | Lobster claw | `FF5A1F` | `12A596` | `06122F` | `--width 800 --word-y 860` |
+| LOUD | Electric guitar | `E0161E` | `12B4C0` | `0E0E12` | `--width 930 --y 760 --word-y 930 --spread 230` |
+| RACE | Motorcycle helmet | `FF1470` | `A3D010` | `05281A` | `--width 880 --y 770 --word-y 850` |
+| FLASH | Vintage camera | `FFC20F` | `1470EE` | `0E0E12` | `--width 850 --y 770 --word-y 985 --word-height 258 --spread 350` |
+| ROLL | Roller skate | `FF2486` | `FFD30A` | `2A0B47` | `--y 790 --word-y 770` |
+| DUNK | Basketball | `FF6A0A` | `7E22B8` | `0E0E12` | `--y 790 --word-y 790` |
+
+The last six are listed for their settings; make your own subjects with the prompt in `prompts/chatgpt-subject.md`.
+
+**Same look by hand** (Photoshop, or Photopea, which is free in the browser):
+
+1. Letters: make the title cream. Duplicate it, make the copy dark, and put it *behind* the subject. The cream one stays in front, with a
+   clipping mask to the subject, so it only shows on it.
+2. Copies: duplicate the subject twice, about a third bigger, and slide one left and one right, behind everything except the page.
+3. Dots: make each copy black and white, then Filter > Pixelate > Color Halftone (radius about 24 on a 2160 px wide page, all four angles
+   the same). Colour one warm and one cool with a Gradient Map from your colour to white, and set both layers to Multiply.
+
 ## Rules
 
 - Every colour comes from the subject. No outside palette.
@@ -379,3 +430,9 @@ Glass version:
 > darken the background. Bring the title in front of the flower, and add a soft shadow so it lifts off the page. Then add a
 > square glass effect to everything behind the title, so the flower breaks into tiny mirrors. Repeat the steps and you get
 > posters like these.
+
+Ghost version:
+
+> How to make this. Make the subject way bigger. Make the title huge, in a fat and heavy font. Take your colours from the glove.
+> Then turn the letters into navy wherever they leave the glove, so you can read the entire word. Now put a big red copy on one
+> side, and a big blue copy on the other, and then turn it into halftone dots. Repeat the steps and you get posters like these.
