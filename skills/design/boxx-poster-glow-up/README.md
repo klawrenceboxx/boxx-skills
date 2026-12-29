@@ -10,12 +10,13 @@ Any product or character image becomes a bold editorial poster in 5 steps:
 2. Make the title huge, in a tall heavy font
 3. Take your colours from the subject
 4. Make the subject interact with the title, and add small text on top
-5. Add a finishing effect: halftone, grain, neon glow, a 3D box, a half-photo, half-halftone page, a blur that drips down the page, square glass, two halftone copies in two colours or a radial blur
+5. Add a finishing effect: halftone, grain, neon glow, a 3D box, a half-photo, half-halftone page, a blur that drips down the page, square glass, two halftone copies in two colours, a radial blur or a torn page
 
-Nine looks, all built on the same 5 steps: [halftone](#run-it-yourself), [neon](#neon-version), [3D box](#3d-box-version),
+Ten looks, all built on the same 5 steps: [halftone](#run-it-yourself), [neon](#neon-version), [3D box](#3d-box-version),
 [window](#window-version) (the subject inside the letters), [split](#split-version) (half photo, half halftone),
 [drip](#drip-version) (blurred straight down the page), [glass](#glass-version) (broken into tiny mirrors),
-[ghost](#ghost-version) (two halftone copies behind the subject) and [spin](#spin-version) (one colour, and a room that spins).
+[ghost](#ghost-version) (two halftone copies behind the subject), [spin](#spin-version) (one colour, and a room that spins)
+and [rip](#rip-version) (torn in half, with the skeleton underneath).
 
 ```bash
 npx skills add klawrenceboxx/boxx-skills --skill boxx-poster-glow-up
@@ -275,6 +276,45 @@ python3 scripts/spin_poster.py examples/spin/cyclist.jpg examples/spin/laundroma
    wide page), nudge it up and to the left, and clip it to the title.
 4. Spin: on the room layer, Filter > Blur > Radial Blur, method Spin, amount about 5, with the centre on the athlete's chest. Do not
    blur the athlete's layer, so the face stays sharp.
+
+## Rip version
+
+<p align="center">
+<img src="examples/rip/steps.jpg" width="80%" alt="Six frames of the BITE poster: white start with a small photo, a T-rex filling the page, huge black title, dark green background with a lime title, the head in front of the letters with small text, and the finish with the page torn in half to show the skeleton">
+</p>
+
+1. Make the subject way bigger
+2. Make the title huge, in a tall, heavy font like Anton
+3. Take your colours from the subject: dark for the background, bright for the title
+4. Bring the subject in front of the title, and add small text
+5. Ask AI to turn it into a skeleton in the exact same position, put that underneath, erase half of the top one, and cover the line with a torn paper edge
+
+**Just want the torn paper?** Three transparent PNGs, shadow included: [torn-paper/](torn-paper/).
+
+Try it now, the pictures are included:
+
+```bash
+python3 scripts/rip_poster.py examples/rip/t-rex.jpg examples/rip/skeleton.jpg --mask examples/rip/t-rex-mask.png \
+  --mask2 examples/rip/skeleton-mask.png --word BITE --page 1C5A34 --title C8FF00 --under B98A56 --ink 2B170A \
+  --number "NO. 59" --label2 "66 MILLION YEARS LATER" --label2-at 1040,985 --out out/bite
+```
+
+`out/bite/poster.png` is the poster. The prompts for all seven creatures and their skeletons are in
+[prompts/chatgpt-subject.md](prompts/chatgpt-subject.md#rip-set-creatures-and-their-skeletons). The settings for all seven posters are in
+[SKILL.md](SKILL.md#the-rip-look).
+
+<p align="center">
+<img src="examples/rip/burn.jpg" width="13%"> <img src="examples/rip/hiss.jpg" width="13%"> <img src="examples/rip/tusk.jpg" width="13%"> <img src="examples/rip/bite.jpg" width="13%"> <img src="examples/rip/sink.jpg" width="13%"> <img src="examples/rip/fang.jpg" width="13%"> <img src="examples/rip/horn.jpg" width="13%">
+</p>
+
+**Same look by hand** (Photoshop, or Photopea, which is free in the browser):
+
+1. Make two pages of the same size. Page A: dark background, bright title, living subject in front. Page B: pale background, dark title,
+   skeleton in front. Subject and skeleton sit in exactly the same spot, and so do the two titles.
+2. Put page B underneath page A.
+3. Add a mask to page A and paint half of it away with black, along a rough diagonal line. It can be messy.
+4. Put a torn edge from [torn-paper/](torn-paper/) on top, so it covers the line. Each one is a transparent PNG with its shadow already
+   in it. Turn it, flip it or stretch it until it fits.
 
 ## Repeat the steps
 

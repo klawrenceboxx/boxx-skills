@@ -1,6 +1,6 @@
 ---
 name: boxx-poster-glow-up
-description: Turn any product or character image into a bold editorial poster in 5 repeatable steps (subject bigger, title huge, colours from the subject, subject meets the title, a finishing effect such as halftone, neon glow, a 3D box, the subject showing through the letters, a split half-photo half-halftone page, a motion blur that drips down the page, square glass, two halftone copies in two colours, or a radial blur that spins the room around an athlete), plus a set of variations and a grid. Use for a product poster, a "glow-up" reel's step frames, or a matching poster series.
+description: Turn any product or character image into a bold editorial poster in 5 repeatable steps (subject bigger, title huge, colours from the subject, subject meets the title, a finishing effect such as halftone, neon glow, a 3D box, the subject showing through the letters, a split half-photo half-halftone page, a motion blur that drips down the page, square glass, two halftone copies in two colours, a radial blur that spins the room around an athlete, or a page torn in half to show the skeleton), plus a set of variations and a grid. Use for a product poster, a "glow-up" reel's step frames, or a matching poster series.
 ---
 
 # Poster glow-up in 5 steps
@@ -9,7 +9,7 @@ One subject, one word, five moves. Every step is one visible change, and the las
 frames work as a step-by-step reel as well as a finished poster.
 
 Scripts are in `scripts/` (Python 3 with Pillow, NumPy and OpenCV; `cutout.py` also needs `rembg onnxruntime`).
-Fonts are in `fonts/`: Anton for the halftone and neon looks, Alfa Slab One for the box and split looks,
+Fonts are in `fonts/`: Anton for the halftone, neon and rip looks, Alfa Slab One for the box and split looks,
 Unbounded Black for the window look, DM Serif Display Italic for the drip look, Playfair Display for the glass look, Archivo for the ghost look, Dela Gothic One (Latin letters only) and Space Mono for the spin look, JetBrains Mono for small text everywhere else (all SIL Open Font License).
 
 ## The 5 steps
@@ -23,9 +23,9 @@ Unbounded Black for the window look, DM Serif Display Italic for the drip look, 
 | 04 | Make the subject interact with the title | `--interact front` (subject in front, hard offset shadows), `through` or `behind`; or `--stroke` (letters in front, outline only). Small header text on top |
 | 05 | Add a finishing effect | `--finish halftone` (dots grow down the page, off-register edge, grain), `grain` (film grain, vignette) or `neon` (glowing outline, glow behind the subject) |
 
-Nine looks are shown in `examples/`: **halftone** (the candy set, `examples/*.jpg`), **neon** (the ROAR set,
+Ten looks are shown in `examples/`: **halftone** (the candy set, `examples/*.jpg`), **neon** (the ROAR set,
 `examples/neon/`), **box** (the ONI set, `examples/box/`), **window** (the GLOW set, `examples/window/`), **split** (the
-HEAT set, `examples/split/`), **drip** (the HUSH set, `examples/drip/`), **glass** (the VEIL set, `examples/glass/`), **ghost** (the CLASH set, `examples/ghost/`) and **spin** (the SPIN set, `examples/spin/`). The table above is the halftone and neon version. The box, window, split, drip, glass, ghost and spin looks have their own
+HEAT set, `examples/split/`), **drip** (the HUSH set, `examples/drip/`), **glass** (the VEIL set, `examples/glass/`), **ghost** (the CLASH set, `examples/ghost/`), **spin** (the SPIN set, `examples/spin/`) and **rip** (the BITE set, `examples/rip/`). The table above is the halftone and neon version. The box, window, split, drip, glass, ghost, spin and rip looks have their own
 scripts and their own version of the steps, each in its own section below.
 
 ## Workflow
@@ -430,6 +430,63 @@ photos of 1086x1448, the size ChatGPT gave us. The example posters also have sma
    wide page), nudge it up and to the left, and clip it to the title.
 4. Spin: on the room layer, Filter > Blur > Radial Blur, method Spin, amount about 5, with the centre on the athlete's chest. Do not
    blur the athlete's layer, so the face stays sharp.
+
+## The rip look
+
+<img src="examples/rip/steps.jpg" width="70%">
+
+A living creature on one side of a torn page, its skeleton on the other, in exactly the same position. The rip cuts through the subject,
+the title and the background at once.
+
+| Frame | Step | What changes |
+|---|---|---|
+| 01 | Make the subject way bigger | The photo fills the page |
+| 02 | Make the title huge, in a tall, heavy font | Anton, edge to edge, over the top of the head. Black on a light photo, white on a dark one |
+| 03 | Take your colours from the subject | A dark one for the background, a bright one for the title |
+| 04 | Bring the subject in front of the title, and add small text | The head covers the bottom of the letters. The title gets a worn print texture |
+| 05 | Skeleton underneath, erase half of the top one, cover with a torn paper edge | A second page shows through, with its own two colours: pale background, dark title |
+
+```bash
+python3 scripts/rip_poster.py examples/rip/t-rex.jpg examples/rip/skeleton.jpg --mask examples/rip/t-rex-mask.png \
+  --mask2 examples/rip/skeleton-mask.png --word BITE --page 1C5A34 --title C8FF00 --under B98A56 --ink 2B170A \
+  --number "NO. 59" --label2 "66 MILLION YEARS LATER" --label2-at 1040,985 --out out/bite
+```
+
+That command runs as it is: the pictures and their cut-outs are included. It writes `frame_00.png` to `frame_05.png`, `steps.png`,
+`poster.png` (2160x2880) and `torn-paper.png` (the torn edge on its own, transparent).
+
+- **You need two pictures:** the living subject, and the same picture edited into a skeleton. Edit the first one, never make the
+  second from scratch, or they won't line up (prompts in `prompts/chatgpt-subject.md`). They only have to match where the rip crosses them.
+- **`--mask` and `--mask2` are optional.** Leave them out and `rembg` cuts both out for you. It handles ribs and teeth well. Eye sockets
+  sometimes come out see-through; fill those in by hand.
+- **`--side`** is the side that gets torn off: pick the side the nose points to. You keep the living eye, and the teeth turn to bone.
+- **`--rip top,bottom`** is where the tear crosses the top and the bottom of the page (0 to 1080). Aim it just in front of the eye. `--seed` gives
+  you another tear.
+- **`--dy`** moves the subject down until about half of the title shows. `--size` below 1 is for heads that fill the whole photo.
+- **The page underneath stays pale,** so the dark title and the small text are easy to read.
+- **Small text** tells the story: ALIVE on one side, 66 MILLION YEARS LATER on the other. `--label2 "4,000|YEARS LATER"` makes two lines.
+
+| Word | Subject | `--page` | `--title` | `--under` | `--ink` | Extra |
+|---|---|---|---|---|---|---|
+| BITE | T-rex | `1C5A34` | `C8FF00` | `B98A56` | `2B170A` | |
+| BURN | Dragon | `7A0D10` | `FF5A1F` | `A79C94` | `3A0806` | `--dy 140 --rip 850,370` |
+| SINK | Great white shark | `0B3C8C` | `35A7FF` | `7DB3AE` | `04252C` | `--dy 160 --side left --rip 250,690` |
+| HISS | Cobra | `43188A` | `B56BFF` | `BF9C5C` | `1D0A3A` | `--dy 215 --rip 620,470` |
+| FANG | Sabertooth | `7A2F04` | `FF8A00` | `AFA297` | `2B1003` | `--dy 140 --side left --rip 230,620` |
+| TUSK | Woolly mammoth | `12587A` | `C9F4FF` | `A6DAEA` | `052A3A` | `--size 0.84 --dy 265 --rip 640,450` |
+| HORN | Triceratops | `6B5503` | `FFE01A` | `A5AB7C` | `262203` | `--dy 150 --side left --rip 210,640` |
+
+The last six are listed for their settings; make your own pairs with the prompt in `prompts/chatgpt-subject.md`. The numbers are for
+photos of 1086x1448, the size ChatGPT gave us.
+
+**Same look by hand** (Photoshop, or Photopea, which is free in the browser):
+
+1. Make two pages of the same size. Page A: dark background, bright title, living subject in front. Page B: pale background, dark title,
+   skeleton in front. Subject and skeleton sit in exactly the same spot, and so do the two titles.
+2. Put page B underneath page A.
+3. Add a mask to page A and paint half of it away with black, along a rough diagonal line. It can be messy.
+4. Put a torn edge from [torn-paper/](torn-paper/) on top, so it covers the line. Each one is a transparent PNG with its shadow already
+   in it. Turn it, flip it or stretch it until it fits.
 
 ## Rules
 

@@ -237,3 +237,43 @@ Edit that exact image. Remove only the athlete, everything they are holding, wea
 ```
 
 Ask for a sharp photo every time: the blur is added later, and a photo that is already blurred can't be cut out cleanly.
+
+## Rip set: creatures and their skeletons
+
+One chat, one prompt. Paste it once, then type `inside` and `next` by turns. Each poster needs two images: the living creature, and that
+exact image edited into a skeleton.
+
+```
+You're going to make 7 pairs of images with me, one image at a time. Each pair is a living creature, then its skeleton in the exact same position.
+
+HOW WE WORK
+- Start with creature 1, alive. Make one image, then stop.
+- When I say "inside", edit that exact image into its skeleton.
+- When I say "next", make the next creature, alive.
+
+EVERY LIVING IMAGE
+- Vertical 3:4, photorealistic, sharp, strong contrast, natural colours, no colour filter.
+- The head is huge and fills the lower three quarters. Keep the whole head inside the frame. Leave the top quarter as background only.
+- A real-looking place behind it, slightly out of focus.
+- No text, no logos, no borders.
+
+EVERY "INSIDE" EDIT
+- Same camera angle, position, size, jaw opening and background. Only the creature changes.
+- Remove all skin, fur, scales, muscle, tongue and eyes. Show its real skull and neck bones like a museum specimen, with empty eye sockets, natural openings, separate bones and fine cracks. The background shows through the gaps.
+- It must not look like the living head recoloured as bone.
+
+CREATURES
+1. T-rex. Near side profile facing right, turned very slightly towards us. Head level. Eye-level camera. Jaws wide open. Dusty fossil dig site.
+2. Dragon. Near side profile facing right, turned very slightly towards us. Chin slightly up. Eye-level camera. Jaws wide open, horns swept back, one eye visible. Dark red scales, no fire or smoke. Black lava field.
+3. Great white shark. Three-quarter view facing left, snout tilted up. Low camera looking up at it. Mouth wide open, both rows of teeth visible. Underwater above a rocky seabed.
+4. King cobra. Straight front view, body reared up, hood fully open. Mouth open, fangs visible. Ruined stone temple. For the inside, show the long thin ribs that spread the hood.
+5. Sabertooth cat. Three-quarter view facing left. Snarling with the mouth wide open, both long fangs fully visible. Rocky cave.
+6. Woolly mammoth. Straight front view, both long curved tusks inside the frame, trunk hanging down. Ice cliffs. For the inside, there is no trunk, because trunks have no bones.
+7. Triceratops. Three-quarter view facing left, head lowered. All three horns and the whole frill inside the frame. Forest of giant ferns and redwoods.
+
+Start with creature 1, alive.
+```
+
+- If a skeleton moves, or looks like the living head painted as bone: "Redo it from the living image. Keep the position exactly the same."
+- Don't change the background in the same edit. One change at a time keeps the two pictures lined up.
+- Leave the colours natural. The script adds the colour.
