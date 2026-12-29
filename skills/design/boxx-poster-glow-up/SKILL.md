@@ -1,6 +1,6 @@
 ---
 name: boxx-poster-glow-up
-description: Turn any product or character image into a bold editorial poster in 5 repeatable steps (subject bigger, title huge, colours from the subject, subject meets the title, a finishing effect such as halftone, neon glow, a 3D box, the subject showing through the letters, a split half-photo half-halftone page, a motion blur that drips down the page, square glass, or two halftone copies in two colours), plus a set of variations and a grid. Use for a product poster, a "glow-up" reel's step frames, or a matching poster series.
+description: Turn any product or character image into a bold editorial poster in 5 repeatable steps (subject bigger, title huge, colours from the subject, subject meets the title, a finishing effect such as halftone, neon glow, a 3D box, the subject showing through the letters, a split half-photo half-halftone page, a motion blur that drips down the page, square glass, two halftone copies in two colours, or a radial blur that spins the room around an athlete), plus a set of variations and a grid. Use for a product poster, a "glow-up" reel's step frames, or a matching poster series.
 ---
 
 # Poster glow-up in 5 steps
@@ -10,7 +10,7 @@ frames work as a step-by-step reel as well as a finished poster.
 
 Scripts are in `scripts/` (Python 3 with Pillow, NumPy and OpenCV; `cutout.py` also needs `rembg onnxruntime`).
 Fonts are in `fonts/`: Anton for the halftone and neon looks, Alfa Slab One for the box and split looks,
-Unbounded Black for the window look, DM Serif Display Italic for the drip look, Playfair Display for the glass look, Archivo for the ghost look, JetBrains Mono for small text (all SIL Open Font License).
+Unbounded Black for the window look, DM Serif Display Italic for the drip look, Playfair Display for the glass look, Archivo for the ghost look, Dela Gothic One (Latin letters only) and Space Mono for the spin look, JetBrains Mono for small text everywhere else (all SIL Open Font License).
 
 ## The 5 steps
 
@@ -23,9 +23,9 @@ Unbounded Black for the window look, DM Serif Display Italic for the drip look, 
 | 04 | Make the subject interact with the title | `--interact front` (subject in front, hard offset shadows), `through` or `behind`; or `--stroke` (letters in front, outline only). Small header text on top |
 | 05 | Add a finishing effect | `--finish halftone` (dots grow down the page, off-register edge, grain), `grain` (film grain, vignette) or `neon` (glowing outline, glow behind the subject) |
 
-Eight looks are shown in `examples/`: **halftone** (the candy set, `examples/*.jpg`), **neon** (the ROAR set,
+Nine looks are shown in `examples/`: **halftone** (the candy set, `examples/*.jpg`), **neon** (the ROAR set,
 `examples/neon/`), **box** (the ONI set, `examples/box/`), **window** (the GLOW set, `examples/window/`), **split** (the
-HEAT set, `examples/split/`), **drip** (the HUSH set, `examples/drip/`), **glass** (the VEIL set, `examples/glass/`) and **ghost** (the CLASH set, `examples/ghost/`). The table above is the halftone and neon version. The box, window, split, drip, glass and ghost looks have their own
+HEAT set, `examples/split/`), **drip** (the HUSH set, `examples/drip/`), **glass** (the VEIL set, `examples/glass/`), **ghost** (the CLASH set, `examples/ghost/`) and **spin** (the SPIN set, `examples/spin/`). The table above is the halftone and neon version. The box, window, split, drip, glass, ghost and spin looks have their own
 scripts and their own version of the steps, each in its own section below.
 
 ## Workflow
@@ -373,6 +373,64 @@ The last six are listed for their settings; make your own subjects with the prom
 3. Dots: make each copy black and white, then Filter > Pixelate > Color Halftone (radius about 24 on a 2160 px wide page, all four angles
    the same). Colour one warm and one cool with a Gradient Map from your colour to white, and set both layers to Multiply.
 
+## The spin look
+
+<img src="examples/spin/steps.jpg" width="70%">
+
+An athlete in a place they don't belong: a cyclist in a laundromat, a goalkeeper in a china shop. One colour covers the whole photo, the
+athlete stays a little lighter and stands in front of the title, and the room spins into motion blur around them.
+
+| Frame | Step | What changes |
+|---|---|---|
+| 01 | Make the subject way bigger | The photo fills the page and the athlete fills most of the lower part |
+| 02 | Make the title huge, in a fat, heavy font | Dela Gothic One, edge to edge, over the empty ceiling and the top of the head. Plain black for now |
+| 03 | Put one colour over the whole photo | Dark parts go to its darkest shade, light parts to its lightest. The athlete gets the same colour, a little lighter. Title = cream |
+| 04 | Bring them in front of the title, and add small text that matches the scene | The head covers part of a letter and leaves a strong shadow on it |
+| 05 | Add a radial blur, and set it to spin | The room blurs around the athlete's chest. The face stays sharp |
+
+```bash
+python3 scripts/spin_poster.py examples/spin/cyclist.jpg examples/spin/laundromat.jpg --cut examples/spin/cyclist-cut.png \
+  --word SPIN --colour 2E7D5F --middle 565,770 --turn 760,700 --number "NO. 45" --top "WASH CYCLE" --top-right "1200 RPM" \
+  --note "COLD WASH|HEAVY LEAN|DO NOT TUMBLE" --foot "LEAN 38 DEG|TYRES WET|NO BRAKES" --out out/spin
+```
+
+That command runs as it is: all three pictures are included. It writes `frame_00.png` to `frame_05.png`, `steps.png` and
+`poster.png` (2160x2880).
+
+- **You need two photos:** the scene, and the same room with the athlete removed. Ask ChatGPT to edit the first one, so the camera and
+  the light stay identical (prompts in `prompts/chatgpt-subject.md`). Without the empty room, the blur smears the athlete into the wall.
+- **`--cut` is optional.** Leave it out and `rembg` cuts the athlete out for you. Look closely at fingers, shoelaces and anything between
+  the legs; fix those by hand if they matter.
+- **`--colour`** is the middle shade, strong and not too light. Everything else is worked out from it.
+- **Place it:** `--zoom` is how close you are, `--middle` is the photo pixel that lands in the middle of the page, and `--turn` is the
+  photo pixel on their chest (found for you if you leave it out).
+- **`--title-bottom`** should sit just below the top of the hair, so the head overlaps a letter without hiding it.
+- **`--spin`** is 2.6 by default. Much more and nobody can tell where the athlete is, which is the whole joke.
+- **Pale clothes look too bright?** Lower `--lighter` to 0.5.
+
+| Word | Scene | `--colour` | Extra |
+|---|---|---|---|
+| SPIN | Cyclist, laundromat | `2E7D5F` | `--middle 565,770 --turn 760,700` |
+| SAVE | Goalkeeper, china shop | `D2560F` | `--middle 592,789 --turn 640,820 --title-bottom 1170` |
+| LATE | Sprinter, airport | `2A5CCB` | `--middle 600,770 --turn 650,660` |
+| RUSH | Rugby player, library | `9A6236` | `--zoom 2.1 --middle 590,762 --turn 670,700` |
+| LEAP | Hurdler, 1990s office | `7B44C4` | `--middle 540,765 --turn 620,740 --title-bottom 1040` |
+| COOK | Boxer, diner kitchen | `CC2A20` | `--zoom 2.1 --middle 610,762 --turn 500,740` |
+| SWISH | Basketball player, supermarket | `D09C06` | `--middle 535,788 --turn 660,760 --title-bottom 1090 --lighter 0.5` |
+
+The last six are listed for their settings; make your own scenes with the prompts in `prompts/chatgpt-subject.md`. The numbers are for
+photos of 1086x1448, the size ChatGPT gave us. The example posters also have small icons, which this script does not draw.
+
+**Same look by hand** (Photoshop, or Photopea, which is free in the browser):
+
+1. Stack three layers: the empty room, the title, and the athlete cut out on top.
+2. Colour: put a Gradient Map on the room, from almost black, through your colour, to almost white. Give the athlete the same one with
+   each colour a little lighter.
+3. Shadow: duplicate the athlete, fill the copy with a very dark shade of your colour, blur it (Gaussian Blur, about 40 px on a 2160 px
+   wide page), nudge it up and to the left, and clip it to the title.
+4. Spin: on the room layer, Filter > Blur > Radial Blur, method Spin, amount about 5, with the centre on the athlete's chest. Do not
+   blur the athlete's layer, so the face stays sharp.
+
 ## Rules
 
 - Every colour comes from the subject. No outside palette.
@@ -436,3 +494,9 @@ Ghost version:
 > How to make this. Make the subject way bigger. Make the title huge, in a fat and heavy font. Take your colours from the glove.
 > Then turn the letters into navy wherever they leave the glove, so you can read the entire word. Now put a big red copy on one
 > side, and a big blue copy on the other, and then turn it into halftone dots. Repeat the steps and you get posters like these.
+
+Spin version:
+
+> How to make this. Make the subject way bigger. Make the title huge, in a fat, heavy font like Dela Gothic One. Put one colour over the
+> whole photo, and keep the subject a little lighter. Bring them in front of the title, and add small text that matches the scene. Then
+> add a radial blur, and set it to spin. Keep the face sharp. Repeat the steps and you get posters like these.

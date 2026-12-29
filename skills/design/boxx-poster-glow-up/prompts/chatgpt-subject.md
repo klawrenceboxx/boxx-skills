@@ -204,3 +204,36 @@ Rules for all 6:
 ```
 
 If one comes back on black: "Same image, transparent background, change nothing else."
+
+## Spin set: athletes in unusual places
+
+Three prompts, in one chat. Each poster needs two images: the scene, and the same room without the athlete.
+
+**1. The first scene** (this one made the cyclist, `../examples/spin/cyclist.jpg`):
+
+```
+Photorealistic sports photo, vertical 3:4. A road cyclist leans hard around a tight corner inside a narrow retro laundromat, between rows of round-door washing machines. Very low wide-angle camera close to the floor, front wheel near the lens, tilted horizon. Direct flash, film grain, wet tiled floor with reflections. A laundry basket partly blocks one bottom corner. Plain jersey, no logos. Whole rider and bike visible, with clear space above for a title. Everything sharp, no motion blur. No text.
+```
+
+**2. The rest of the set.** Attach the first scene, send this, then send one scene per message:
+
+```
+Use the attached photo as the style reference for a series called "athletes in unconventional places". I'll send one scene at a time. Make one image each time. Every image: photorealistic, vertical 3:4, very low wide-angle camera, tilted horizon, direct flash, film grain. One athlete in full action, coming toward the camera, whole body and equipment visible. The top third is plain ceiling or wall, kept clear for a title. One object partly blocks a bottom corner. Plain clothes in one bright colour. Everything sharp, no motion blur. No text, no logos. Use a different adult each time. Reply "ready" and wait.
+```
+
+| Word | Scene |
+|---|---|
+| SAVE | Goalkeeper diving in a narrow china shop |
+| LATE | Sprinter in an airport terminal, a suitcase in the corner |
+| RUSH | Rugby player charging through an old library, a stack of books in the corner |
+| LEAP | Hurdler clearing a desk in a 1990s office, an office chair in the corner |
+| COOK | Boxer punching toward the camera in a retro diner kitchen |
+| SWISH | Basketball player in a supermarket aisle, a shopping cart in the corner |
+
+**3. The empty room.** Send this right after each scene:
+
+```
+Edit that exact image. Remove only the athlete, everything they are holding, wearing or using, and their shadows and reflections. Rebuild the room behind them. Keep the camera, lighting, crop and everything else identical. Same size. No text.
+```
+
+Ask for a sharp photo every time: the blur is added later, and a photo that is already blurred can't be cut out cleanly.

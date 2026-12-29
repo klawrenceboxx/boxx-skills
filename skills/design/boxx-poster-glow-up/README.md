@@ -10,12 +10,12 @@ Any product or character image becomes a bold editorial poster in 5 steps:
 2. Make the title huge, in a tall heavy font
 3. Take your colours from the subject
 4. Make the subject interact with the title, and add small text on top
-5. Add a finishing effect: halftone, grain, neon glow, a 3D box, a half-photo, half-halftone page, a blur that drips down the page, square glass or two halftone copies in two colours
+5. Add a finishing effect: halftone, grain, neon glow, a 3D box, a half-photo, half-halftone page, a blur that drips down the page, square glass, two halftone copies in two colours or a radial blur
 
-Eight looks, all built on the same 5 steps: [halftone](#run-it-yourself), [neon](#neon-version), [3D box](#3d-box-version),
+Nine looks, all built on the same 5 steps: [halftone](#run-it-yourself), [neon](#neon-version), [3D box](#3d-box-version),
 [window](#window-version) (the subject inside the letters), [split](#split-version) (half photo, half halftone),
-[drip](#drip-version) (blurred straight down the page), [glass](#glass-version) (broken into tiny mirrors) and
-[ghost](#ghost-version) (two halftone copies behind the subject).
+[drip](#drip-version) (blurred straight down the page), [glass](#glass-version) (broken into tiny mirrors),
+[ghost](#ghost-version) (two halftone copies behind the subject) and [spin](#spin-version) (one colour, and a room that spins).
 
 ```bash
 npx skills add klawrenceboxx/boxx-skills --skill boxx-poster-glow-up
@@ -237,6 +237,44 @@ for the subjects is in [prompts/chatgpt-subject.md](prompts/chatgpt-subject.md#g
 2. Copies: duplicate the subject twice, about a third bigger, and slide one left and one right, behind everything except the page.
 3. Dots: make each copy black and white, then Filter > Pixelate > Color Halftone (radius about 24 on a 2160 px wide page, all four angles
    the same). Colour one warm and one cool with a Gradient Map from your colour to white, and set both layers to Multiply.
+
+## Spin version
+
+<p align="center">
+<img src="examples/spin/steps.jpg" width="80%" alt="Six frames of the SPIN poster: white start with a small photo, a cyclist in a laundromat filling the page, huge black title, everything in one green with a cream title, the cyclist in front of the letters with a shadow and small text, and the finish with the room spun into motion blur">
+</p>
+
+1. Make the subject way bigger
+2. Make the title huge, in a fat, heavy font (this one is Dela Gothic One)
+3. Put one colour over the whole photo, and keep the subject a little lighter
+4. Bring them in front of the title, and add small text that matches the scene
+5. Add a radial blur, and set it to spin. Keep the face sharp
+
+Try it now, the pictures are included:
+
+```bash
+python3 scripts/spin_poster.py examples/spin/cyclist.jpg examples/spin/laundromat.jpg --cut examples/spin/cyclist-cut.png \
+  --word SPIN --colour 2E7D5F --middle 565,770 --turn 760,700 --number "NO. 45" --top "WASH CYCLE" --top-right "1200 RPM" \
+  --note "COLD WASH|HEAVY LEAN|DO NOT TUMBLE" --foot "LEAN 38 DEG|TYRES WET|NO BRAKES" --out out/spin
+```
+
+`out/spin/poster.png` is the poster. For your own, you need the scene and the same room without the athlete: both prompts are in
+[prompts/chatgpt-subject.md](prompts/chatgpt-subject.md#spin-set-athletes-in-unusual-places). The settings for all seven posters are in
+[SKILL.md](SKILL.md#the-spin-look).
+
+<p align="center">
+<img src="examples/spin/save.jpg" width="13%"> <img src="examples/spin/late.jpg" width="13%"> <img src="examples/spin/rush.jpg" width="13%"> <img src="examples/spin/spin.jpg" width="13%"> <img src="examples/spin/leap.jpg" width="13%"> <img src="examples/spin/cook.jpg" width="13%"> <img src="examples/spin/swish.jpg" width="13%">
+</p>
+
+**Same look by hand** (Photoshop, or Photopea, which is free in the browser):
+
+1. Stack three layers: the empty room, the title, and the athlete cut out on top.
+2. Colour: put a Gradient Map on the room, from almost black, through your colour, to almost white. Give the athlete the same one with
+   each colour a little lighter.
+3. Shadow: duplicate the athlete, fill the copy with a very dark shade of your colour, blur it (Gaussian Blur, about 40 px on a 2160 px
+   wide page), nudge it up and to the left, and clip it to the title.
+4. Spin: on the room layer, Filter > Blur > Radial Blur, method Spin, amount about 5, with the centre on the athlete's chest. Do not
+   blur the athlete's layer, so the face stays sharp.
 
 ## Repeat the steps
 
